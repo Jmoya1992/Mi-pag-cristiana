@@ -26,6 +26,7 @@ Red social cristiana: cualquiera lee los pensamientos y testimonios sin registra
 - "La voz de Dios" (Biblia): Reina-Valera 1909 completa, edición normalizada de iglesianazaret/biblia-reina-valera-1909-base-datos-sql (dominio público), en `public/biblia/rv1909/` (ver `scripts/biblia/`).
 - Consejería: 10 temas con versículos, pasos, oración e ilustraciones de paz propias (editar en `scripts/consejeria/content.py`).
 - Juegos cristianos: adivina el personaje, adivina el versículo, completa el versículo e identifica al personaje (editar en `scripts/juegos/content.py`).
+- Mensaje del día: arriba del muro, cambia cada día (60 versículos RV1909 con su contexto), con imagen para copiar, descargar o compartir y marca de agua "Refugio de Vida" (editar en `scripts/mensaje-diario/content.py`).
 - Las publicaciones nuevas aparecen solas cada 20 segundos, ordenadas de la más reciente a la más antigua.
 
 ## Puesta en marcha

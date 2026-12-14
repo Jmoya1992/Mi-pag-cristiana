@@ -360,3 +360,20 @@ body { padding-left: 240px; }
 .blank.filled { font-weight: bold; }
 @media (max-width: 500px) { .options { grid-template-columns: 1fr; } .game-card { padding: 1.3rem 1.1rem; } }
 
+
+/* ---------- Mensaje del día ---------- */
+.daily {
+  display: grid; grid-template-columns: 300px 1fr; gap: 1.6rem; align-items: center;
+  max-width: 880px; margin: 0 auto 2.6rem; padding: 1.2rem; border-radius: 30px;
+  background: rgba(255, 255, 255, .9); box-shadow: 0 15px 40px rgba(30, 90, 160, .2);
+}
+.daily-img { width: 100%; aspect-ratio: 1; border-radius: 22px; display: block; }
+.daily-label { font-size: .8rem; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); font-weight: bold; }
+.daily-text { font-size: 1.2rem; font-style: italic; margin: .4rem 0 .2rem; }
+.daily-ref { margin: 0 0 .8rem; font-weight: bold; color: var(--accent-dark); }
+.daily-context { margin: 0 0 1rem; color: #4b5866; font-size: .98rem; }
+.daily-actions { display: flex; flex-wrap: wrap; gap: .5rem; }
+@media (max-width: 700px) {
+  .daily { grid-template-columns: 1fr; padding: 1rem; }
+  .daily-img { max-width: 360px; margin: 0 auto; }
+}

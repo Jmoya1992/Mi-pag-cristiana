@@ -11,6 +11,11 @@ books = defaultdict(lambda: defaultdict(dict))
 for b, c, v, t in rows:
     books[int(b)][int(c)][int(v)] = " ".join(t.replace("''", "'").split())
 assert len(books) == 66, len(books)
+# Erratas detectadas en la fuente: (libro, cap, vers): (texto erróneo, corrección)
+ERRATA = {(19, 30, 5): ("durará el lloró", "durará el lloro")}
+for (b, c, v), (bad, good) in ERRATA.items():
+    assert bad in books[b][c][v], (b, c, v)
+    books[b][c][v] = books[b][c][v].replace(bad, good)
 total = 0
 for b, chapters in books.items():
     data = []

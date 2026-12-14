@@ -2,6 +2,7 @@
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import Cloud from "@/components/Cloud";
+import DailyMessage from "@/components/DailyMessage";
 import NewPost from "@/components/NewPost";
 import PostModal from "@/components/PostModal";
 import { supabase, type FeedPost } from "@/lib/supabase";
@@ -56,6 +57,8 @@ export default function Home() {
 
   return (
     <>
+      <DailyMessage />
+
       <section className="intro">
         <h1>Pensamientos de fe</h1>
         <p>Testimonios y experiencias con Dios, compartidos por la comunidad.</p>
