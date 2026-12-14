@@ -14,6 +14,8 @@ export const QUICK_FEELINGS: { label: string; topic: string }[] = [
   { label: "Cansado", topic: "cansancio" },
   { label: "Enfermo", topic: "enfermedad" },
   { label: "Confundido", topic: "decisiones" },
+  { label: "Necesito perdonar", topic: "perdonar" },
+  { label: "Necesito perdón", topic: "culpa" },
   { label: "Agradecido", topic: "gratitud" },
 ];
 

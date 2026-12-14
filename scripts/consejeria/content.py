@@ -49,6 +49,27 @@ c("pecado", "Pecado y culpa", "lago",
      "No vivas cargando culpa por lo que Dios ya perdonó. Camina como una persona nueva."])],
   "Dios mío, reconozco que he pecado contra ti. Perdóname por la sangre de Jesús. Crea en mí un corazón limpio y renueva un espíritu recto dentro de mí. Ayúdame a vivir agradándote. Amén.")
 
+c("el-perdon", "El perdón", "cielo-dorado",
+  "El perdón tiene dos caras, y las dos sanan el alma: recibir el perdón de Dios por lo que hiciste, y perdonar a quien te hizo daño. Jesús nos perdonó primero, y por eso podemos perdonar, aunque cueste.",
+  [("1 Juan",1,9,9), ("Salmos",103,12,12), ("Efesios",4,32,32), ("Colosenses",3,13,13), ("Mateo",6,14,15), ("Mateo",18,21,22), ("Romanos",12,19,19)],
+  [("Recibir el perdón de Dios", [
+     "Reconoce delante de Dios lo que hiciste, con tus propias palabras y sin excusas.",
+     "Cree Su promesa: si confiesas tu pecado, Él es fiel y justo para perdonarte. No depende de cómo te sientas.",
+     "Si dañaste a alguien, pídele perdón y repara lo que puedas, sin exigir que te perdone de inmediato.",
+     "Cuando la culpa vuelva, recuerda que Dios ya alejó tu pecado de ti como el oriente del occidente. Perdónate también tú."]),
+   ("Perdonar a quien te hirió", [
+     "Sé honesto con Dios sobre tu dolor. Puedes contarle cuánto te dolió antes de decidir perdonar.",
+     "Perdonar es una decisión, no un sentimiento. Di en oración: «Señor, decido perdonar a esta persona», aunque todavía duela.",
+     "Entrega la justicia a Dios. Soltar la venganza no es dejar ganar al otro; es dejar de cargar algo que te está dañando a ti.",
+     "Ora por esa persona. Al principio puede costar mucho, pero con el tiempo ablanda el corazón.",
+     "Si el rencor vuelve, perdona otra vez. Jesús habló de setenta veces siete: el perdón a veces es un camino, no un solo momento."]),
+   ("Lo que el perdón no es", [
+     "No es decir que lo que pasó estuvo bien, ni olvidar como si nada hubiera ocurrido.",
+     "No es volver a confiar de inmediato. La confianza se reconstruye con el tiempo y con hechos.",
+     "No te obliga a seguir en un lugar donde te hacen daño. Puedes perdonar y, al mismo tiempo, poner límites y protegerte."])],
+  "Padre, gracias por perdonarme en Cristo cuando yo no lo merecía. Limpia mi corazón de toda culpa. Hoy también decido perdonar a quien me hirió; tú conoces mi dolor. Quita de mí el rencor, sana mis heridas y dame tu paz. En el nombre de Jesús, amén.",
+  "Si sufres maltrato o abuso, perdonar no significa quedarte en peligro. Busca un lugar seguro y pide ayuda a personas de confianza o a las autoridades.")
+
 c("enfermedades", "Enfermedades", "jardin",
   "La enfermedad nos hace sentir frágiles, pero no estamos solos en ella. Dios cuida del enfermo, escucha la oración y da fuerzas para cada día, sea cual sea el diagnóstico.",
   [("Salmos",41,3,3), ("Santiago",5,14,15), ("Isaías",43,2,2), ("Salmos",73,26,26), ("2 Corintios",4,16,17)],

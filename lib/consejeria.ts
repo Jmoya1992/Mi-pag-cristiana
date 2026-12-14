@@ -1,7 +1,7 @@
 // Generado por scripts/consejeria/gen.py. Editar el contenido en scripts/consejeria/content.py.
 // Texto bíblico: Reina-Valera 1960™ © Sociedades Bíblicas en América Latina, 1960.
 // Derechos renovados 1988, Sociedades Bíblicas Unidas. Utilizado con permiso.
-// Versículos RVR1960 únicos en todo el sitio: 164 (límite sin permiso escrito: 500).
+// Versículos RVR1960 únicos en todo el sitio: 169 (límite sin permiso escrito: 500).
 
 export type Counsel = {
   slug: string;
@@ -189,6 +189,73 @@ export const COUNSEL: Counsel[] = [
     ],
     "prayer": "Dios mío, reconozco que he pecado contra ti. Perdóname por la sangre de Jesús. Crea en mí un corazón limpio y renueva un espíritu recto dentro de mí. Ayúdame a vivir agradándote. Amén.",
     "help": null
+  },
+  {
+    "slug": "el-perdon",
+    "title": "El perdón",
+    "scene": "cielo-dorado",
+    "intro": "El perdón tiene dos caras, y las dos sanan el alma: recibir el perdón de Dios por lo que hiciste, y perdonar a quien te hizo daño. Jesús nos perdonó primero, y por eso podemos perdonar, aunque cueste.",
+    "verses": [
+      {
+        "ref": "1 Juan 1:9",
+        "text": "Si confesamos nuestros pecados, él es fiel y justo para perdonar nuestros pecados, y limpiarnos de toda maldad."
+      },
+      {
+        "ref": "Salmos 103:12",
+        "text": "Cuanto está lejos el oriente del occidente, Hizo alejar de nosotros nuestras rebeliones."
+      },
+      {
+        "ref": "Efesios 4:32",
+        "text": "Antes sed benignos unos con otros, misericordiosos, perdonándoos unos a otros, como Dios también os perdonó a vosotros en Cristo."
+      },
+      {
+        "ref": "Colosenses 3:13",
+        "text": "soportándoos unos a otros, y perdonándoos unos a otros si alguno tuviere queja contra otro. De la manera que Cristo os perdonó, así también hacedlo vosotros."
+      },
+      {
+        "ref": "Mateo 6:14-15",
+        "text": "Porque si perdonáis a los hombres sus ofensas, os perdonará también a vosotros vuestro Padre celestial; mas si no perdonáis a los hombres sus ofensas, tampoco vuestro Padre os perdonará vuestras ofensas."
+      },
+      {
+        "ref": "Mateo 18:21-22",
+        "text": "Entonces se le acercó Pedro y le dijo: Señor, ¿cuántas veces perdonaré a mi hermano que peque contra mí? ¿Hasta siete? Jesús le dijo: No te digo hasta siete, sino aun hasta setenta veces siete."
+      },
+      {
+        "ref": "Romanos 12:19",
+        "text": "No os venguéis vosotros mismos, amados míos, sino dejad lugar a la ira de Dios; porque escrito está: Mía es la venganza, yo pagaré, dice el Señor."
+      }
+    ],
+    "sections": [
+      {
+        "title": "Recibir el perdón de Dios",
+        "steps": [
+          "Reconoce delante de Dios lo que hiciste, con tus propias palabras y sin excusas.",
+          "Cree Su promesa: si confiesas tu pecado, Él es fiel y justo para perdonarte. No depende de cómo te sientas.",
+          "Si dañaste a alguien, pídele perdón y repara lo que puedas, sin exigir que te perdone de inmediato.",
+          "Cuando la culpa vuelva, recuerda que Dios ya alejó tu pecado de ti como el oriente del occidente. Perdónate también tú."
+        ]
+      },
+      {
+        "title": "Perdonar a quien te hirió",
+        "steps": [
+          "Sé honesto con Dios sobre tu dolor. Puedes contarle cuánto te dolió antes de decidir perdonar.",
+          "Perdonar es una decisión, no un sentimiento. Di en oración: «Señor, decido perdonar a esta persona», aunque todavía duela.",
+          "Entrega la justicia a Dios. Soltar la venganza no es dejar ganar al otro; es dejar de cargar algo que te está dañando a ti.",
+          "Ora por esa persona. Al principio puede costar mucho, pero con el tiempo ablanda el corazón.",
+          "Si el rencor vuelve, perdona otra vez. Jesús habló de setenta veces siete: el perdón a veces es un camino, no un solo momento."
+        ]
+      },
+      {
+        "title": "Lo que el perdón no es",
+        "steps": [
+          "No es decir que lo que pasó estuvo bien, ni olvidar como si nada hubiera ocurrido.",
+          "No es volver a confiar de inmediato. La confianza se reconstruye con el tiempo y con hechos.",
+          "No te obliga a seguir en un lugar donde te hacen daño. Puedes perdonar y, al mismo tiempo, poner límites y protegerte."
+        ]
+      }
+    ],
+    "prayer": "Padre, gracias por perdonarme en Cristo cuando yo no lo merecía. Limpia mi corazón de toda culpa. Hoy también decido perdonar a quien me hirió; tú conoces mi dolor. Quita de mí el rencor, sana mis heridas y dame tu paz. En el nombre de Jesús, amén.",
+    "help": "Si sufres maltrato o abuso, perdonar no significa quedarte en peligro. Busca un lugar seguro y pide ayuda a personas de confianza o a las autoridades."
   },
   {
     "slug": "enfermedades",

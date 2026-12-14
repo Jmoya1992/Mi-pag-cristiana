@@ -1,7 +1,7 @@
 // Generado a partir de la Reina-Valera 1960. No editar los textos bíblicos a mano.
 // Texto bíblico: Reina-Valera 1960™ © Sociedades Bíblicas en América Latina, 1960.
 // Derechos renovados 1988, Sociedades Bíblicas Unidas. Utilizado con permiso.
-// (Uso permitido: hasta 500 versículos con este aviso; aquí hay 105.)
+// (Uso permitido: hasta 500 versículos con este aviso; aquí hay 110.)
 // "today" es una explicación en palabras sencillas escrita para este sitio; no es una traducción bíblica.
 
 export type Verse = { ref: string; text: string; today: string };
@@ -352,6 +352,56 @@ export const TOPICS: Record<string, Topic> = {
         "ref": "Miqueas 7:19",
         "text": "Él volverá a tener misericordia de nosotros; sepultará nuestras iniquidades, y echará en lo profundo del mar todos nuestros pecados.",
         "today": "Dios vuelve a tener compasión de nosotros y arroja nuestros pecados al fondo del mar."
+      }
+    ]
+  },
+  "perdonar": {
+    "label": "Perdonar a otros",
+    "keywords": [
+      "perdonar",
+      "perdonarl",
+      "no puedo perdonar",
+      "me cuesta perdonar",
+      "me hizo dano",
+      "me hicieron dano",
+      "me lastim",
+      "me hirio",
+      "me traicion",
+      "rencor",
+      "resentim",
+      "guardo odio"
+    ],
+    "intro": "Perdonar a quien te hirió es de las cosas más difíciles que existen, y Dios lo sabe. Perdonar no es decir que lo que te hicieron estuvo bien: es soltar esa carga para que deje de herirte por dentro. Dios te ayudará a hacerlo, paso a paso.",
+    "verses": [
+      {
+        "ref": "Efesios 4:32",
+        "text": "Antes sed benignos unos con otros, misericordiosos, perdonándoos unos a otros, como Dios también os perdonó a vosotros en Cristo.",
+        "today": "Sé bondadoso y compasivo; perdona a otros de la misma manera en que Dios te perdonó a ti en Cristo."
+      },
+      {
+        "ref": "Colosenses 3:13",
+        "text": "soportándoos unos a otros, y perdonándoos unos a otros si alguno tuviere queja contra otro. De la manera que Cristo os perdonó, así también hacedlo vosotros.",
+        "today": "Tengan paciencia unos con otros y, si alguien tiene una queja contra otro, perdónense, así como Cristo los perdonó."
+      },
+      {
+        "ref": "Mateo 6:14-15",
+        "text": "Porque si perdonáis a los hombres sus ofensas, os perdonará también a vosotros vuestro Padre celestial; mas si no perdonáis a los hombres sus ofensas, tampoco vuestro Padre os perdonará vuestras ofensas.",
+        "today": "El perdón que recibes de Dios va de la mano con el perdón que tú das a los demás."
+      },
+      {
+        "ref": "Mateo 18:21-22",
+        "text": "Entonces se le acercó Pedro y le dijo: Señor, ¿cuántas veces perdonaré a mi hermano que peque contra mí? ¿Hasta siete? Jesús le dijo: No te digo hasta siete, sino aun hasta setenta veces siete.",
+        "today": "Jesús enseñó a perdonar sin llevar la cuenta: no siete veces, sino setenta veces siete."
+      },
+      {
+        "ref": "Marcos 11:25",
+        "text": "Y cuando estéis orando, perdonad, si tenéis algo contra alguno, para que también vuestro Padre que está en los cielos os perdone a vosotros vuestras ofensas.",
+        "today": "Cuando ores, suelta lo que tengas contra alguien, para que también tu Padre te perdone."
+      },
+      {
+        "ref": "Romanos 12:19",
+        "text": "No os venguéis vosotros mismos, amados míos, sino dejad lugar a la ira de Dios; porque escrito está: Mía es la venganza, yo pagaré, dice el Señor.",
+        "today": "No busques venganza: deja la justicia en manos de Dios, que conoce toda la verdad."
       }
     ]
   },

@@ -66,6 +66,15 @@ t("culpa", "Culpa y perdón", ["culpa","pecado","peque","arrepent","verguenza","
    ("2 Corintios","2 Corintios",5,17,17,"En Cristo eres una persona nueva: lo de antes quedó atrás y todo empieza de nuevo."),
    ("Miqueas","Miqueas",7,19,19,"Dios vuelve a tener compasión de nosotros y arroja nuestros pecados al fondo del mar.")])
 
+t("perdonar", "Perdonar a otros", ["perdonar","perdonarl","no puedo perdonar","me cuesta perdonar","me hizo dano","me hicieron dano","me lastim","me hirio","me traicion","rencor","resentim","guardo odio"],
+  "Perdonar a quien te hirió es de las cosas más difíciles que existen, y Dios lo sabe. Perdonar no es decir que lo que te hicieron estuvo bien: es soltar esa carga para que deje de herirte por dentro. Dios te ayudará a hacerlo, paso a paso.",
+  [("Efesios","Efesios",4,32,32,"Sé bondadoso y compasivo; perdona a otros de la misma manera en que Dios te perdonó a ti en Cristo."),
+   ("Colosenses","Colosenses",3,13,13,"Tengan paciencia unos con otros y, si alguien tiene una queja contra otro, perdónense, así como Cristo los perdonó."),
+   ("S. Mateo","Mateo",6,14,15,"El perdón que recibes de Dios va de la mano con el perdón que tú das a los demás."),
+   ("S. Mateo","Mateo",18,21,22,"Jesús enseñó a perdonar sin llevar la cuenta: no siete veces, sino setenta veces siete."),
+   ("S. Marcos","Marcos",11,25,25,"Cuando ores, suelta lo que tengas contra alguien, para que también tu Padre te perdone."),
+   ("Romanos","Romanos",12,19,19,"No busques venganza: deja la justicia en manos de Dios, que conoce toda la verdad.")])
+
 t("enojo", "Enojo y rencor", ["enojo","enojad","ira","rabia","rencor","odio","resentim","no puedo perdonar","traicion","furios","molest","venganza"],
   "Entiendo que estés enojado; a veces nos hieren de verdad. Dios conoce tu dolor y quiere darte paz y libertad, sin que el rencor te robe el corazón.",
   [("Efesios","Efesios",4,26,26,"Puedes sentir enojo, pero no dejes que te lleve a hacer daño; no termines el día guardando rabia."),
