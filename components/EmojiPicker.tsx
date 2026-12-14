@@ -1,10 +1,11 @@
 "use client";
 import { useEffect, useMemo, useRef, useState } from "react";
 
-type Data = Record<string, [string, string][]>;
+type Item = [emoji: string, words: string, code?: string];
+type Data = Record<string, Item[]>;
 type El = HTMLTextAreaElement | HTMLInputElement;
 
-const FE: [string, string][] = [
+const FE: Item[] = [
   "🙏 orar oración manos juntas gracias", "✝️ cruz cristo jesús", "⛪ iglesia templo", "📖 biblia libro palabra",
   "🕊️ paloma espíritu santo paz", "❤️ corazón amor", "🔥 fuego espíritu avivamiento", "✨ brillos gloria",
   "🙌 manos alabanza aleluya gloria", "😇 ángel aureola", "👼 ángel bebé", "🌅 amanecer nuevo día esperanza",
@@ -18,7 +19,7 @@ const FE: [string, string][] = [
   return [s.slice(0, i), s.slice(i + 1)];
 });
 
-const TABS: { id: string; icon: string; label: string }[] = [
+const CATS: { id: string; icon: string; label: string }[] = [
   { id: "recientes", icon: "🕘", label: "Recientes" },
   { id: "fe", icon: "🙏", label: "Fe" },
   { id: "caras", icon: "😊", label: "Caras y emociones" },
@@ -37,6 +38,28 @@ let cache: Promise<Data> | null = null;
 const loadData = () => (cache ??= fetch("/emojis/es.json").then((r) => r.json()));
 const norm = (s: string) => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
 
+/** Nombre del emoji para mostrar (lo que va antes de "|"; el resto son palabras de búsqueda). */
+function label(it: Item) {
+  const name = it[1].split("|")[0].split(" ").slice(0, it[1].includes("|") ? 99 : 2).join(" ");
+  return name ? name[0].toUpperCase() + name.slice(1) : "Reciente";
+}
+
+/** Nombre del archivo Twemoji (igual que en scripts/emojis/build.py). */
+function twCode(emoji: string) {
+  const e = emoji.includes("‍") ? emoji : emoji.replace(/️/g, "");
+  return [...e].map((c) => c.codePointAt(0)!.toString(16)).join("-");
+}
+
+/** Emoji como imagen uniforme (Twemoji); si no carga, se muestra el del sistema. */
+function Emo({ e, code, size }: { e: string; code?: string; size: number }) {
+  const [fail, setFail] = useState(false);
+  if (fail) return <span style={{ fontSize: size * 0.85, lineHeight: 1 }}>{e}</span>;
+  return (
+    // eslint-disable-next-line @next/next/no-img-element
+    <img src={`/emojis/tw/${code ?? twCode(e)}.svg`} alt={e} width={size} height={size} loading="lazy" draggable={false} onError={() => setFail(true)} />
+  );
+}
+
 type Props = {
   target: React.RefObject<El | null>;
   value: string;
@@ -46,45 +69,70 @@ type Props = {
   compact?: boolean;
 };
 
-/** Botón 😊 que abre un panel de emojis (por categorías, con buscador en español). */
+/** Botón 😊 que abre un panel de emojis por categorías, con buscador en español. */
 export default function EmojiPicker({ target, value, onChange, maxLength, compact }: Props) {
   const [open, setOpen] = useState(false);
   const [data, setData] = useState<Data | null>(null);
-  const [tab, setTab] = useState("fe");
+  const [active, setActive] = useState("fe");
   const [q, setQ] = useState("");
   const [recent, setRecent] = useState<string[]>([]);
-  const search = useRef<HTMLInputElement>(null);
+  const [hover, setHover] = useState<Item | null>(null);
   const panel = useRef<HTMLDivElement>(null);
+  const body = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if (!open) return;
     try {
       const r = JSON.parse(localStorage.getItem(RECENT_KEY) ?? "[]");
-      if (Array.isArray(r)) setRecent(r.filter((x) => typeof x === "string").slice(0, 32));
+      if (Array.isArray(r)) setRecent(r.filter((x) => typeof x === "string").slice(0, 24));
     } catch {}
     loadData().then(setData).catch(() => setData({}));
     requestAnimationFrame(() => panel.current?.scrollIntoView({ block: "nearest", behavior: "smooth" }));
   }, [open]);
 
-  const list = useMemo<[string, string][]>(() => {
-    if (q.trim()) {
-      const words = norm(q).split(/\s+/).filter(Boolean);
-      const all = [...FE, ...Object.values(data ?? {}).flat()];
-      const seen = new Set<string>();
-      return all.filter(([e, w]) => {
-        if (seen.has(e)) return false;
-        const n = norm(w);
-        const ok = words.every((x) => n.includes(x));
+  const sections = useMemo(() => {
+    const list: { id: string; label: string; items: Item[] }[] = [];
+    if (recent.length) list.push({ id: "recientes", label: "Recientes", items: recent.map((e) => [e, ""]) });
+    list.push({ id: "fe", label: "Fe", items: FE });
+    for (const c of CATS.slice(2)) list.push({ id: c.id, label: c.label, items: data?.[c.id] ?? [] });
+    return list;
+  }, [data, recent]);
+
+  const results = useMemo<Item[]>(() => {
+    if (!q.trim()) return [];
+    const words = norm(q).split(/\s+/).filter(Boolean);
+    const seen = new Set<string>();
+    return sections
+      .flatMap((s) => s.items)
+      .filter(([e, w]) => {
+        if (!w || seen.has(e)) return false;
+        const ok = words.every((x) => norm(w).includes(x));
         if (ok) seen.add(e);
         return ok;
-      }).slice(0, 160);
-    }
-    if (tab === "fe") return FE;
-    if (tab === "recientes") return recent.map((e) => [e, ""]);
-    return data?.[tab] ?? [];
-  }, [q, tab, data, recent]);
+      })
+      .slice(0, 200);
+  }, [q, sections]);
 
-  function pick(emoji: string) {
+  function jump(id: string) {
+    setQ("");
+    setActive(id);
+    requestAnimationFrame(() => {
+      const el = body.current?.querySelector<HTMLElement>(`[data-sec="${id}"]`);
+      if (el && body.current) body.current.scrollTo({ top: el.offsetTop - body.current.offsetTop, behavior: "smooth" });
+    });
+  }
+
+  function onScroll() {
+    const b = body.current;
+    if (!b || q) return;
+    let current = active;
+    for (const el of b.querySelectorAll<HTMLElement>("[data-sec]")) {
+      if (el.offsetTop - b.offsetTop - 8 <= b.scrollTop) current = el.dataset.sec!;
+    }
+    if (current !== active) setActive(current);
+  }
+
+  function pick([emoji]: Item) {
     const el = target.current;
     const start = el?.selectionStart ?? value.length;
     const end = el?.selectionEnd ?? value.length;
@@ -97,14 +145,29 @@ export default function EmojiPicker({ target, value, onChange, maxLength, compac
       const pos = start + emoji.length;
       el.setSelectionRange(pos, pos);
     });
-    const r = [emoji, ...recent.filter((x) => x !== emoji)].slice(0, 32);
-    setRecent(r);
+    const r = [emoji, ...recent.filter((x) => x !== emoji)].slice(0, 24);
     try {
       localStorage.setItem(RECENT_KEY, JSON.stringify(r));
     } catch {}
   }
 
-  const title = q.trim() ? "Resultados" : TABS.find((t) => t.id === tab)?.label;
+  const grid = (items: Item[]) => (
+    <div className="emoji-grid">
+      {items.map((it) => (
+        <button
+          key={it[0]}
+          type="button"
+          className="emoji"
+          onClick={() => pick(it)}
+          onMouseEnter={() => setHover(it)}
+          onFocus={() => setHover(it)}
+          aria-label={it[1] ? label(it) : it[0]}
+        >
+          <Emo e={it[0]} code={it[2]} size={30} />
+        </button>
+      ))}
+    </div>
+  );
 
   return (
     <>
@@ -116,47 +179,66 @@ export default function EmojiPicker({ target, value, onChange, maxLength, compac
         aria-label={open ? "Cerrar emojis" : "Poner emojis"}
         title="Emojis"
       >
-        😊{!compact && <span className="emoji-btn-text">Emojis</span>}
+        <Emo e="😊" size={22} />
+        {!compact && <span className="emoji-btn-text">Emojis</span>}
       </button>
       {open && (
         <div ref={panel} className="emoji-panel" role="dialog" aria-label="Elegir emoji">
           <div className="emoji-tabs" role="tablist">
-            {TABS.map((t) => (
+            {CATS.filter((c) => c.id !== "recientes" || recent.length).map((c) => (
               <button
-                key={t.id}
+                key={c.id}
                 type="button"
                 role="tab"
-                aria-selected={!q && tab === t.id}
-                title={t.label}
-                className={`emoji-tab${!q && tab === t.id ? " on" : ""}`}
-                onClick={() => {
-                  setQ("");
-                  setTab(t.id);
-                }}
+                aria-selected={!q && active === c.id}
+                title={c.label}
+                className={`emoji-tab${!q && active === c.id ? " on" : ""}`}
+                onClick={() => jump(c.id)}
               >
-                {t.icon}
+                <Emo e={c.icon} size={22} />
               </button>
             ))}
           </div>
-          <input
-            ref={search}
-            className="emoji-search"
-            value={q}
-            onChange={(e) => setQ(e.target.value)}
-            placeholder="Buscar emoji (ej.: corazón, orar, feliz)"
-            aria-label="Buscar emoji"
-          />
-          <p className="emoji-title">{title}</p>
-          <div className="emoji-grid">
-            {!data && tab !== "fe" && tab !== "recientes" && !q && <span className="muted small">Cargando…</span>}
-            {list.length === 0 && (data || tab === "recientes") && (
-              <span className="muted small">{tab === "recientes" && !q ? "Aún no has usado emojis." : "No encontré ese emoji."}</span>
+          <div className="emoji-search-wrap">
+            <span aria-hidden="true">🔍</span>
+            <input
+              className="emoji-search"
+              value={q}
+              onChange={(e) => setQ(e.target.value)}
+              placeholder="Buscar emoji: corazón, orar, feliz…"
+              aria-label="Buscar emoji"
+            />
+            {q && (
+              <button type="button" className="emoji-clear" onClick={() => setQ("")} aria-label="Borrar búsqueda">×</button>
             )}
-            {list.map(([e, w]) => (
-              <button key={e} type="button" className="emoji" onClick={() => pick(e)} title={w.split(" ")[0] || e} aria-label={w || e}>
-                {e}
-              </button>
-            ))}
+          </div>
+          <div ref={body} className="emoji-body" onScroll={onScroll}>
+            {q ? (
+              <section>
+                <p className="emoji-title">Resultados</p>
+                {results.length ? grid(results) : <p className="emoji-empty">No encontré ese emoji. Prueba con otra palabra.</p>}
+              </section>
+            ) : (
+              sections.map((s) => (
+                <section key={s.id} data-sec={s.id}>
+                  <p className="emoji-title">{s.label}</p>
+                  {s.items.length ? grid(s.items) : <p className="emoji-empty">Cargando…</p>}
+                </section>
+              ))
+            )}
+          </div>
+          <div className="emoji-foot">
+            {hover ? (
+              <>
+                <Emo e={hover[0]} code={hover[2]} size={34} />
+                <span className="emoji-foot-name">{label(hover)}</span>
+              </>
+            ) : (
+              <span className="emoji-foot-name">Toca un emoji para ponerlo</span>
+            )}
+            <a className="emoji-credit" href="https://github.com/jdecked/twemoji" target="_blank" rel="noopener noreferrer">
+              Twemoji · CC BY 4.0
+            </a>
           </div>
         </div>
       )}
