@@ -2,7 +2,11 @@ import Link from "next/link";
 import PeaceScene from "@/components/PeaceScene";
 import { COUNSEL } from "@/lib/consejeria";
 
-export const metadata = { title: "Consejería · Refugio de Vida" };
+export const metadata = {
+  title: "Consejería bíblica",
+  description: "Consejería basada en la Biblia para depresión, vicios, pecado, enfermedad, infidelidad, ateísmo y más: versículos, pasos y oraciones.",
+  alternates: { canonical: "/consejeria" },
+};
 
 export default function Consejeria() {
   return (

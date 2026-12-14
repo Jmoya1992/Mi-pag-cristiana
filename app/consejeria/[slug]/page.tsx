@@ -10,7 +10,11 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const c = COUNSEL.find((x) => x.slug === slug);
-  return { title: c ? `${c.title} · Consejería` : "Consejería" };
+  return {
+    title: c ? `${c.title} · Consejería bíblica` : "Consejería bíblica",
+    description: c ? c.intro.slice(0, 155).replace(/\s+\S*$/, "") + "…" : undefined,
+    alternates: { canonical: `/consejeria/${slug}` },
+  };
 }
 
 export default async function Tema({ params }: { params: Promise<{ slug: string }> }) {

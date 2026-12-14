@@ -16,7 +16,12 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: { params: Promise<{ juego: string }> }) {
   const { juego } = await params;
-  return { title: `${GAMES.find((g) => g.slug === juego)?.title ?? "Juegos"} · Refugio de Vida` };
+  const g = GAMES.find((x) => x.slug === juego);
+  return {
+    title: g ? `${g.title} · Juegos cristianos` : "Juegos cristianos",
+    description: g ? `${g.title}: ${g.sub}. Juego bíblico gratis en Refugio de Vida.` : undefined,
+    alternates: { canonical: `/juegos/${juego}` },
+  };
 }
 
 export default async function Juego({ params }: { params: Promise<{ juego: string }> }) {

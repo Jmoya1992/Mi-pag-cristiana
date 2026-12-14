@@ -1,7 +1,11 @@
 import Link from "next/link";
 import { GAMES } from "@/lib/juegosLista";
 
-export const metadata = { title: "Juegos cristianos · Refugio de Vida" };
+export const metadata = {
+  title: "Juegos cristianos",
+  description: "Juegos bíblicos gratis: adivina el personaje, adivina el versículo, completa el versículo e identifica quién lo dijo.",
+  alternates: { canonical: "/juegos" },
+};
 
 export default function Juegos() {
   return (
