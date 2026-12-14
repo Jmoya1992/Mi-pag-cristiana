@@ -1,16 +1,18 @@
 "use client";
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
+import Cloud from "@/components/Cloud";
 import NewPost from "@/components/NewPost";
-import PostCard from "@/components/PostCard";
+import PostModal from "@/components/PostModal";
 import { supabase, type FeedPost } from "@/lib/supabase";
 import { useSession } from "@/lib/useSession";
 
-const PAGE = 20;
+const PAGE = 24;
 
 export default function Home() {
   const { session } = useSession();
   const [posts, setPosts] = useState<FeedPost[]>([]);
+  const [open, setOpen] = useState<FeedPost | null>(null);
   const [loading, setLoading] = useState(true);
   const [hasMore, setHasMore] = useState(false);
   const [error, setError] = useState("");
@@ -27,7 +29,7 @@ export default function Home() {
     setHasMore(rows.length === PAGE);
   }, []);
 
-  // Recargar al entrar/salir para actualizar "Borrar" en las publicaciones propias
+  // Recargar al entrar o salir, para mostrar "Borrar" en las publicaciones propias
   const userId = session?.user.id;
   useEffect(() => {
     load();
@@ -37,7 +39,7 @@ export default function Home() {
     <>
       <section className="intro">
         <h1>Pensamientos de fe</h1>
-        <p className="muted">Testimonios y experiencias con Dios, compartidos por la comunidad.</p>
+        <p>Testimonios y experiencias con Dios, compartidos por la comunidad.</p>
       </section>
 
       {session ? (
@@ -48,20 +50,15 @@ export default function Home() {
         </div>
       )}
 
-      {loading && <p className="muted center">Cargando…</p>}
+      {loading && <p className="soft center">Cargando…</p>}
       {error && <p className="error center">{error}</p>}
       {!loading && !error && posts.length === 0 && (
-        <p className="muted center">Aún no hay publicaciones. Sé el primero en compartir.</p>
+        <p className="soft center">Aún no hay publicaciones. Sé el primero en compartir.</p>
       )}
 
-      <div className="feed">
-        {posts.map((p) => (
-          <PostCard
-            key={p.id}
-            post={p}
-            loggedIn={!!session}
-            onDeleted={(id) => setPosts((prev) => prev.filter((x) => x.id !== id))}
-          />
+      <div className="sky-grid">
+        {posts.map((p, i) => (
+          <Cloud key={p.id} post={p} index={i} onOpen={setOpen} />
         ))}
       </div>
 
@@ -69,6 +66,15 @@ export default function Home() {
         <button className="btn-outline more" onClick={() => load(posts[posts.length - 1].created_at)}>
           Ver más
         </button>
+      )}
+
+      {open && (
+        <PostModal
+          post={open}
+          loggedIn={!!session}
+          onClose={() => setOpen(null)}
+          onDeleted={(id) => setPosts((prev) => prev.filter((x) => x.id !== id))}
+        />
       )}
     </>
   );

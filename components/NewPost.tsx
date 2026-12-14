@@ -1,11 +1,14 @@
 "use client";
 import { useState } from "react";
+import { moderationMessage } from "@/lib/moderation";
 import { supabase, KIND_LABEL, type Kind } from "@/lib/supabase";
 
 const MAX = 2000;
+const MAX_HL = 160;
 
 export default function NewPost({ onPosted }: { onPosted: () => void }) {
   const [content, setContent] = useState("");
+  const [highlight, setHighlight] = useState("");
   const [kind, setKind] = useState<Kind>("pensamiento");
   const [anon, setAnon] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -17,24 +20,35 @@ export default function NewPost({ onPosted }: { onPosted: () => void }) {
     if (!text) return;
     setBusy(true);
     setError("");
-    const { error } = await supabase
-      .from("posts")
-      .insert({ content: text, kind, is_anonymous: anon });
+    const { error } = await supabase.from("posts").insert({
+      content: text,
+      highlight: highlight.trim() || null,
+      kind,
+      is_anonymous: anon,
+    });
     setBusy(false);
-    if (error) return setError("No se pudo publicar. Intenta de nuevo.");
+    if (error) return setError(moderationMessage(error) ?? "No se pudo publicar. Intenta de nuevo.");
     setContent("");
+    setHighlight("");
     setAnon(false);
     onPosted();
   }
 
   return (
-    <form className="composer" onSubmit={submit}>
+    <form className="composer" id="compartir" onSubmit={submit}>
       <textarea
         value={content}
         onChange={(e) => setContent(e.target.value)}
         maxLength={MAX}
         rows={4}
         placeholder="Comparte un pensamiento, un testimonio o tu experiencia con Dios…"
+      />
+      <input
+        className="highlight-input"
+        value={highlight}
+        onChange={(e) => setHighlight(e.target.value)}
+        maxLength={MAX_HL}
+        placeholder="Frase para la nube (opcional): la parte más importante de tu mensaje"
       />
       <div className="composer-row">
         <select value={kind} onChange={(e) => setKind(e.target.value as Kind)}>

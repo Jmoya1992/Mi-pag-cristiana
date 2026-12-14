@@ -32,6 +32,7 @@ export type FeedPost = {
   author_name: string | null;
   author_avatar: string | null;
   is_mine: boolean;
+  highlight: string | null;
 };
 
 export type Profile = {

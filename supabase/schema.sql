@@ -62,22 +62,7 @@ drop policy if exists "El autor borra sus publicaciones" on public.posts;
 create policy "El autor borra sus publicaciones" on public.posts
   for delete to authenticated using (auth.uid() = author_id);
 
--- Vista pública: nunca expone quién escribió una publicación anónima
-create or replace view public.feed as
-select
-  p.id,
-  p.kind,
-  p.content,
-  p.is_anonymous,
-  p.created_at,
-  case when p.is_anonymous then null else pr.display_name end as author_name,
-  case when p.is_anonymous then null else pr.avatar_url end as author_avatar,
-  coalesce(p.author_id = auth.uid(), false) as is_mine
-from public.posts p
-join public.profiles pr on pr.id = p.author_id
-where not p.hidden;
-revoke all on public.feed from anon, authenticated;
-grant select on public.feed to anon, authenticated;
+-- La vista pública "feed" se crea en la sección 5
 
 -- 3. Reportes (moderación básica): 3 reportes ocultan la publicación
 create table if not exists public.reports (
@@ -121,3 +106,104 @@ drop policy if exists "Cada usuario borra su foto" on storage.objects;
 create policy "Cada usuario borra su foto" on storage.objects
   for delete to authenticated
   using (bucket_id = 'avatars' and (storage.foldername(name))[1] = auth.uid()::text);
+
+-- 5. Frase destacada que aparece en la nube (opcional; si falta, se usa el inicio del texto)
+--    y vista pública: nunca expone quién escribió una publicación anónima
+alter table public.posts add column if not exists highlight text
+  check (highlight is null or char_length(highlight) <= 160);
+
+create or replace view public.feed as
+select
+  p.id,
+  p.kind,
+  p.content,
+  p.is_anonymous,
+  p.created_at,
+  case when p.is_anonymous then null else pr.display_name end as author_name,
+  case when p.is_anonymous then null else pr.avatar_url end as author_avatar,
+  coalesce(p.author_id = auth.uid(), false) as is_mine,
+  p.highlight
+from public.posts p
+join public.profiles pr on pr.id = p.author_id
+where not p.hidden;
+revoke all on public.feed from anon, authenticated;
+grant select on public.feed to anon, authenticated;
+
+-- 6. Moderación automática: bloquea publicaciones y nombres con insultos o groserías.
+-- Para agregar o quitar palabras: Supabase > Table Editor > banned_words.
+--   prefix = true bloquea toda palabra que empiece así (ej. "pendej" bloquea pendejo, pendeja, pendejada).
+create table if not exists public.banned_words (
+  word text primary key,
+  prefix boolean not null default false
+);
+alter table public.banned_words enable row level security; -- sin políticas: la lista no es pública
+
+-- Normaliza: minúsculas, sin tildes, números usados como letras (p0rn0 -> porno),
+-- y letras repetidas (putaaaa -> puta)
+create or replace function public.normalize_text(t text)
+returns text language sql immutable set search_path = '' as $$
+  select regexp_replace(
+    translate(lower(coalesce(t, '')),
+              'áàäâéèëêíìïîóòöôúùüûñ01345@$',
+              'aaaaeeeeiiiioooouuuunoieasas'),
+    '(.)\1+', '\1', 'g');
+$$;
+
+create or replace function public.es_ofensivo(t text)
+returns boolean language sql stable security definer set search_path = '' as $$
+  select exists (
+    select 1 from public.banned_words b
+    where public.normalize_text(t)
+      ~ ('\m' || public.normalize_text(b.word) || case when b.prefix then '' else '\M' end)
+  );
+$$;
+revoke all on function public.es_ofensivo(text) from public;
+grant execute on function public.es_ofensivo(text) to anon, authenticated;
+
+create or replace function public.block_offensive_post()
+returns trigger language plpgsql security definer set search_path = '' as $$
+begin
+  if public.es_ofensivo(new.content) or public.es_ofensivo(new.highlight) then
+    raise exception 'contenido_ofensivo' using errcode = 'P0001';
+  end if;
+  return new;
+end;
+$$;
+drop trigger if exists check_offensive_post on public.posts;
+create trigger check_offensive_post
+  before insert or update on public.posts
+  for each row execute function public.block_offensive_post();
+
+create or replace function public.block_offensive_name()
+returns trigger language plpgsql security definer set search_path = '' as $$
+begin
+  if public.es_ofensivo(new.display_name) then
+    raise exception 'nombre_ofensivo' using errcode = 'P0001';
+  end if;
+  return new;
+end;
+$$;
+drop trigger if exists check_offensive_name on public.profiles;
+create trigger check_offensive_name
+  before insert or update of display_name on public.profiles
+  for each row execute function public.block_offensive_name();
+
+insert into public.banned_words (word, prefix) values
+  -- palabras exactas
+  ('puta', false), ('puto', false), ('putas', false), ('putos', false), ('putita', false),
+  ('putamadre', false), ('putada', false), ('marica', false), ('maricas', false),
+  ('maricon', false), ('maricones', false), ('maricona', false), ('pinche', false), ('pinches', false),
+  ('chinga', false), ('chingar', false), ('verga', false), ('vergas', false), ('coño', false),
+  ('carajo', false), ('joder', false), ('jodete', false), ('zorra', false), ('zorras', false),
+  ('huevon', false), ('huevona', false), ('guevon', false), ('weon', false), ('weona', false),
+  ('wevon', false), ('boludo', false), ('boluda', false), ('subnormal', false),
+  ('follar', false), ('follando', false), ('chucha', false), ('mamon', false), ('mamona', false),
+  ('pajero', false), ('pajera', false), ('sorete', false), ('cagon', false), ('lameculos', false),
+  ('ctm', false), ('hdp', false), ('ptm', false), ('csm', false), ('mrd', false), ('hpta', false),
+  -- raíces (bloquean toda palabra que empiece así)
+  ('mierd', true), ('pendej', true), ('cabron', true), ('hijueput', true), ('hijoeput', true),
+  ('hijodeput', true), ('hijaeput', true), ('malparid', true), ('gonorre', true), ('chingad', true),
+  ('culer', true), ('gilipoll', true), ('imbecil', true), ('idiota', true), ('estupid', true),
+  ('mongolic', true), ('cojud', true), ('pelotud', true), ('malnacid', true), ('conchetu', true),
+  ('conchatu', true), ('conchesu', true), ('porn', true), ('jodid', true), ('tarad', true)
+on conflict (word) do nothing;

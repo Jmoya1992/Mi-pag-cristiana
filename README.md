@@ -15,7 +15,14 @@ Red social cristiana: cualquiera lee los pensamientos y testimonios sin registra
 - Las publicaciones anónimas nunca revelan al autor, ni siquiera en los datos internos que recibe el navegador.
 - Fotos: solo JPG, PNG o WEBP, máximo 2 MB; cada usuario solo puede subir a su propia carpeta.
 - Confirmación de correo al registrarse (activada por defecto en Supabase).
-- Moderación básica: botón "Reportar"; con 3 reportes la publicación se oculta sola.
+- Moderación automática: publicaciones y nombres con insultos o groserías se bloquean en la base de datos (lista editable en Supabase > Table Editor > `banned_words`).
+- Fotos de perfil revisadas en el navegador con NSFW.js antes de subirse: se rechazan las obscenas.
+- Botón "Reportar": con 3 reportes la publicación se oculta sola.
+
+## Funciones
+- Muro de "Pensamientos de fe": cada publicación es una nube con una frase destacada; al hacer clic se lee completa.
+- "La voz de Dios": chat que pregunta "¿Cómo te sientes hoy?" y responde con versículos de la Reina-Valera 1960 y una explicación "en palabras de hoy" escrita para el sitio (ver `scripts/versiculos/`). Gratis: no usa IA ni servicios externos.
+- Menú lateral (en celular, botón ☰).
 
 ## Puesta en marcha
 1. **GitHub**: crear cuenta en github.com y conectarla a Claude (Claude sube el código).

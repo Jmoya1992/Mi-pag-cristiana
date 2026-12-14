@@ -2,6 +2,7 @@
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import Avatar from "@/components/Avatar";
+import { checkImage, moderationMessage } from "@/lib/moderation";
 import { supabase, uploadAvatar, validateAvatar } from "@/lib/supabase";
 import { useSession } from "@/lib/useSession";
 
@@ -28,15 +29,27 @@ export default function Perfil() {
     const f = e.target.files?.[0];
     e.target.value = "";
     if (!f || !profile) return;
-    const problem = validateAvatar(f);
+    let problem = validateAvatar(f);
     if (problem) return setError(problem);
     setBusy(true);
     setError("");
+    setMsg("Revisando la foto…");
+    try {
+      problem = await checkImage(f);
+    } catch {
+      problem = "No se pudo revisar la foto. Intenta con otra.";
+    }
+    if (problem) {
+      setBusy(false);
+      setMsg("");
+      return setError(problem);
+    }
     try {
       const url = await uploadAvatar(uid, f);
       setProfile({ ...profile, avatar_url: url });
       setMsg("Foto actualizada.");
     } catch {
+      setMsg("");
       setError("No se pudo subir la foto.");
     }
     setBusy(false);
@@ -59,7 +72,7 @@ export default function Perfil() {
     setBusy(true);
     const { error } = await supabase.from("profiles").update({ display_name: n }).eq("id", uid);
     setBusy(false);
-    if (error) return setError("No se pudo guardar el nombre.");
+    if (error) return setError(moderationMessage(error) ?? "No se pudo guardar el nombre.");
     setProfile({ ...profile, display_name: n });
     setMsg("Nombre guardado.");
   }
