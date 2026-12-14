@@ -572,3 +572,4 @@ strong, b { font-weight: 800; }
 .voz-input .emoji-btn { padding: .3rem .5rem; }
 .voz-input .emoji-panel { order: -1; margin: 0 0 .3rem; }
 .voz-input .emoji-grid { max-height: 170px; }
+.swatch-icon { display: inline-flex; align-items: center; justify-content: center; font-size: .72rem; line-height: 1; }

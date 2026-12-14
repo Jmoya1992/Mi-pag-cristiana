@@ -2,6 +2,7 @@
 import { useEffect, useRef, useState } from "react";
 import { DAILY } from "@/lib/mensajeDiario";
 import { FUENTES, type FuenteImagen } from "@/lib/fuentesImagen";
+import { FONDOS_CRISTIANOS } from "@/lib/fondosCristianos";
 
 const SIZE = 1080;
 const SITE = "Refugio de Vida";
@@ -105,7 +106,7 @@ function leaf(ctx: Ctx, x: number, y: number, s: number, rot: number, color: str
   ctx.restore();
 }
 
-type Fondo = { id: string; label: string; swatch: string; paint: (ctx: Ctx) => void };
+type Fondo = { id: string; label: string; swatch: string; icon?: string; markTop?: boolean; area?: [number, number]; paint: (ctx: Ctx) => void };
 
 const FONDOS: Fondo[] = [
   {
@@ -187,6 +188,7 @@ const FONDOS: Fondo[] = [
       waves(ctx, 880, "rgba(255,255,255,.5)", 2);
     },
   },
+  ...FONDOS_CRISTIANOS,
 ];
 
 const COLORES = [
@@ -219,18 +221,20 @@ function draw(canvas: HTMLCanvasElement, text: string, ref: string, fondo: Fondo
   const body = text.replace(/[,;:]$/, "…");
   ctx.textAlign = "center";
   ctx.textBaseline = "middle";
+  // Zona donde va el texto: algunos fondos dejan libre arriba o abajo para que se vea la ilustración.
+  const [y0, y1] = fondo.area ?? [150, 930];
+  const maxText = y1 - y0 - 110 - 160;
   let size = 62;
   let lines: string[];
-  do {
+  for (;;) {
     ctx.font = font(size);
     lines = wrap(ctx, `“${body}”`, 760);
-    size -= 3;
-  } while (lines.length * size * fuente.scale * 1.45 > 520 && size > 30);
-  size += 3;
-  ctx.font = font(size);
+    if (lines.length * size * fuente.scale * 1.45 <= maxText || size <= 28) break;
+    size -= 2;
+  }
   const lh = size * fuente.scale * 1.45;
   const blockH = 70 + lines.length * lh + 90;
-  const top = SIZE / 2 - blockH / 2;
+  const top = (y0 + y1) / 2 - (blockH + 110) / 2 + 60;
 
   // Panel translúcido que hace legible el texto sobre cualquier fondo.
   ctx.save();
@@ -252,9 +256,16 @@ function draw(canvas: HTMLCanvasElement, text: string, ref: string, fondo: Fondo
   ctx.font = font(40, true, "normal");
   ctx.fillText(ref, SIZE / 2, top + 70 + lines.length * lh + 50);
 
-  ctx.globalAlpha = 0.8;
+  // Marca de agua sobre una cinta clara para que se lea en cualquier fondo
+  const markY = fondo.markTop ? 78 : SIZE - 96;
   ctx.font = font(34, false, "normal");
-  ctx.fillText(`✦ ${SITE} ✦`, SIZE / 2, SIZE - 96);
+  const mw = ctx.measureText(`✦ ${SITE} ✦`).width + 56;
+  ctx.fillStyle = "rgba(255,255,255,.72)";
+  roundRect(ctx, SIZE / 2 - mw / 2, markY - 30, mw, 60, 30);
+  ctx.fill();
+  ctx.fillStyle = color;
+  ctx.globalAlpha = 0.85;
+  ctx.fillText(`✦ ${SITE} ✦`, SIZE / 2, markY);
   ctx.globalAlpha = 1;
 }
 
@@ -345,7 +356,7 @@ export default function DailyMessage() {
             {FONDOS.map((f) => (
               <button key={f.id} role="radio" aria-checked={fondo.id === f.id} title={f.label}
                 className={`chip${fondo.id === f.id ? " on" : ""}`} onClick={() => setFondo(f)}>
-                <span className="swatch" style={{ background: f.swatch }} />
+                {f.icon ? <span className="swatch swatch-icon" style={{ background: f.swatch }}>{f.icon}</span> : <span className="swatch" style={{ background: f.swatch }} />}
                 {f.label}
               </button>
             ))}
