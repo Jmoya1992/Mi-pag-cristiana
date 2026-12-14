@@ -1,3 +1,16 @@
+/* Emojis iguales en todos los dispositivos: fuente Twemoji (COLR).
+   Solo se usa para los caracteres de emoji (unicode-range); números, ©, ® y ™ siguen con la letra normal.
+   Fuente: twemoji-colr-font (OFL-1.1); dibujos Twemoji (CC BY 4.0). */
+@font-face {
+  font-family: "Twemoji";
+  src: url("/fonts/twemoji.woff2") format("woff2");
+  font-display: swap;
+  unicode-range: U+203C, U+2049, U+20E3, U+2139, U+2194-2199, U+21A9-21AA, U+231A-231B, U+2328, U+23CF,
+    U+23E9-23F3, U+23F8-23FA, U+24C2, U+25AA-25AB, U+25B6, U+25C0, U+25FB-25FE, U+2600-27BF, U+2934-2935,
+    U+2B05-2B07, U+2B1B-2B1C, U+2B50, U+2B55, U+3030, U+303D, U+3297, U+3299, U+FE0F, U+200D,
+    U+1F000-1FAFF, U+E0020-E007F;
+}
+
 :root {
   --text: #2b3440;
   --muted: #7d8794;
@@ -418,9 +431,9 @@ body { padding-left: 240px; }
   --gold-dark: #e0a400;
   --navy: #0a1a4a;
 }
-body { font-family: var(--font-text), "Segoe UI", system-ui, sans-serif; font-weight: 600; background: #0b3fe0; }
+body { font-family: "Twemoji", var(--font-text), "Segoe UI", system-ui, sans-serif; font-weight: 600; background: #0b3fe0; }
 h1, h2, h3, .brand, .intro h1, .thought-title, .counsel h2, .game-card h2, .bible-page h2 {
-  font-family: var(--font-title), system-ui, sans-serif; font-weight: 800; letter-spacing: -.01em;
+  font-family: "Twemoji", var(--font-title), system-ui, sans-serif; font-weight: 800; letter-spacing: -.01em;
 }
 strong, b { font-weight: 800; }
 
@@ -518,9 +531,9 @@ strong, b { font-weight: 800; }
 .voz-fab-icon { color: var(--gold); }
 @keyframes glow { 50% { box-shadow: 0 12px 34px rgba(255, 194, 26, .6); } }
 .voz-head { background: linear-gradient(135deg, #1447e6, #0a1a4a); border-bottom: 4px solid var(--gold); }
-.voz-head strong, .voz-head h2 { font-family: var(--font-title), sans-serif; font-weight: 800; }
+.voz-head strong, .voz-head h2 { font-family: "Twemoji", var(--font-title), sans-serif; font-weight: 800; }
 .bubble.user { background: var(--accent); }
-.counsel-title, .game-link strong { font-family: var(--font-title), sans-serif; font-weight: 800; }
+.counsel-title, .game-link strong { font-family: "Twemoji", var(--font-title), sans-serif; font-weight: 800; }
 .thought-note {
   margin: .2rem 0 .4rem; padding: .6rem .9rem; border-radius: 14px; font-size: .9rem; line-height: 1.45;
   background: #fff8dc; border-left: 4px solid var(--gold); color: #4a3c00; font-weight: 600;
