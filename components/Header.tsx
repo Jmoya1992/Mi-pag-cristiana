@@ -31,7 +31,7 @@ export default function Header() {
         <Link href="/" className="brand">Refugio de Vida</Link>
         <span className="topbar-space" />
         {pathname !== "/" && (
-          <Link href="/" className="home-pill" aria-label="Ir al inicio">🏠 Inicio</Link>
+          <Link href="/" className="home-pill" aria-label="Ir al inicio">Inicio</Link>
         )}
       </div>
       {menu && <div className="side-backdrop" onClick={() => setMenu(false)} />}
@@ -39,7 +39,7 @@ export default function Header() {
         <Link href="/" className="brand side-brand">Refugio de Vida</Link>
         <nav className="side-nav">
           <Link href="/" className={`side-item side-home${pathname === "/" ? " active" : ""}`}>
-            <span aria-hidden="true">🏠</span> Inicio
+            Inicio
           </Link>
           <button
             className="side-item"
