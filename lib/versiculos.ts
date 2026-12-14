@@ -23,7 +23,7 @@ export const TOPICS: Record<string, Topic> = {
       "intranquil",
       "panico"
     ],
-    "intro": "Cuando la mente no descansa, Dios te invita a dejar en Sus manos lo que te preocupa.",
+    "intro": "Querido(a), sé que tu mente no encuentra descanso. Respira profundo: no tienes que cargar con todo tú solo. Dios conoce cada preocupación tuya y quiere tomarla en Sus manos.",
     "verses": [
       {
         "ref": "Filipenses 4:6-7",
@@ -74,7 +74,7 @@ export const TOPICS: Record<string, Topic> = {
       "corazon roto",
       "desesper"
     ],
-    "intro": "Dios no se aleja cuando estás triste; se acerca.",
+    "intro": "Siento mucho que estés pasando por esta tristeza. Tus lágrimas no pasan desapercibidas: Dios las ve, está a tu lado y quiere consolarte.",
     "verses": [
       {
         "ref": "Salmos 34:18",
@@ -120,7 +120,7 @@ export const TOPICS: Record<string, Topic> = {
       "tengo pavor",
       "aterr"
     ],
-    "intro": "El miedo es real, pero Dios es más grande que lo que temes.",
+    "intro": "Es normal tener miedo, y Dios no te reprocha por sentirlo. Él es más grande que aquello que temes, y no te va a soltar.",
     "verses": [
       {
         "ref": "Isaías 41:10",
@@ -172,7 +172,7 @@ export const TOPICS: Record<string, Topic> = {
       "nadie me quiere",
       "ignorad"
     ],
-    "intro": "Aunque otros se alejen, Dios promete no dejarte nunca.",
+    "intro": "Sentirse solo duele mucho. Pero quiero que sepas esto: para Dios no eres invisible. Él está contigo en este mismo momento.",
     "verses": [
       {
         "ref": "Hebreos 13:5",
@@ -223,7 +223,7 @@ export const TOPICS: Record<string, Topic> = {
       "sanar",
       "sane"
     ],
-    "intro": "En la enfermedad puedes acudir a Dios, que cuida tu cuerpo y tu alma.",
+    "intro": "Lamento que estés enfrentando esta enfermedad. Dios te ama, cuida de tu cuerpo y de tu alma, y te acompaña en cada paso del camino.",
     "verses": [
       {
         "ref": "Jeremías 30:17",
@@ -272,7 +272,7 @@ export const TOPICS: Record<string, Topic> = {
       "velorio",
       "funeral"
     ],
-    "intro": "Dios acompaña tu dolor y te da esperanza más allá de la muerte.",
+    "intro": "Lo siento mucho. Perder a alguien que amamos rompe el corazón. Dios llora contigo y te da una esperanza que la muerte no puede quitar.",
     "verses": [
       {
         "ref": "Juan 11:25",
@@ -321,7 +321,7 @@ export const TOPICS: Record<string, Topic> = {
       "hice mal",
       "no merezco"
     ],
-    "intro": "No hay falta tan grande que el amor de Dios no pueda perdonar.",
+    "intro": "Gracias por ser sincero. No hay falta tan grande que el amor de Dios no pueda perdonar. Él no te rechaza: te espera con los brazos abiertos.",
     "verses": [
       {
         "ref": "1 Juan 1:9",
@@ -371,7 +371,7 @@ export const TOPICS: Record<string, Topic> = {
       "molest",
       "venganza"
     ],
-    "intro": "Dios entiende tu enojo y te muestra un camino hacia la paz.",
+    "intro": "Entiendo que estés enojado; a veces nos hieren de verdad. Dios conoce tu dolor y quiere darte paz y libertad, sin que el rencor te robe el corazón.",
     "verses": [
       {
         "ref": "Efesios 4:26",
@@ -419,7 +419,7 @@ export const TOPICS: Record<string, Topic> = {
       "harta",
       "quemad"
     ],
-    "intro": "Cuando ya no puedes más, Dios te ofrece descanso y nuevas fuerzas.",
+    "intro": "Se nota que estás agotado. No tienes que ser fuerte todo el tiempo. Dios quiere darte descanso y renovar tus fuerzas.",
     "verses": [
       {
         "ref": "Mateo 11:28",
@@ -470,7 +470,7 @@ export const TOPICS: Record<string, Topic> = {
       "despid",
       "sin plata"
     ],
-    "intro": "Dios conoce tus necesidades materiales y cuida de ti.",
+    "intro": "Sé que la preocupación por el dinero o el trabajo pesa mucho. Dios conoce cada una de tus necesidades y es fiel para proveer.",
     "verses": [
       {
         "ref": "Filipenses 4:19",
@@ -521,7 +521,7 @@ export const TOPICS: Record<string, Topic> = {
       "separac",
       "hogar"
     ],
-    "intro": "Dios quiere sanar, unir y bendecir tu hogar.",
+    "intro": "Tu familia es muy importante para Dios. Él quiere sanar las heridas, unir los corazones y bendecir tu hogar.",
     "verses": [
       {
         "ref": "Josué 24:15",
@@ -571,7 +571,7 @@ export const TOPICS: Record<string, Topic> = {
       "indecis",
       "camino"
     ],
-    "intro": "Cuando no sabes qué camino tomar, Dios promete guiarte.",
+    "intro": "No saber qué camino tomar produce mucha inquietud. Pero no caminas a ciegas: Dios promete guiarte paso a paso.",
     "verses": [
       {
         "ref": "Proverbios 3:5-6",
@@ -619,7 +619,7 @@ export const TOPICS: Record<string, Topic> = {
       "fumar",
       "borrach"
     ],
-    "intro": "No luchas solo: Dios te da fuerza y una salida.",
+    "intro": "Gracias por reconocer tu lucha; ese ya es un paso valiente. No estás solo: Dios te da fuerza y siempre te muestra una salida.",
     "verses": [
       {
         "ref": "1 Corintios 10:13",
@@ -668,7 +668,7 @@ export const TOPICS: Record<string, Topic> = {
       "emocionad",
       "en paz"
     ],
-    "intro": "¡Qué bueno! Dale gracias a Dios por este día.",
+    "intro": "¡Qué alegría saberlo! Dios se goza contigo. Dale gracias por este día y por todo lo bueno que te ha dado.",
     "verses": [
       {
         "ref": "Salmos 118:24",
@@ -705,7 +705,7 @@ export const TOPICS: Record<string, Topic> = {
   "esperanza": {
     "label": "Esperanza",
     "keywords": [],
-    "intro": "Dios te escucha. Estas palabras son para ti hoy.",
+    "intro": "Gracias por contarme lo que vives. Dios te escucha y te ama más de lo que imaginas. Estas palabras son para ti hoy.",
     "verses": [
       {
         "ref": "Romanos 8:28",

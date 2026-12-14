@@ -252,6 +252,7 @@ body { padding-left: 240px; }
 .bubble.user { align-self: flex-end; background: var(--accent); color: #fff; border-bottom-right-radius: 6px; }
 .voz-question { margin: 0 0 .6rem; font-size: 1.15rem; color: var(--accent-dark); }
 .voz-intro { margin: 0 0 .6rem; color: #4b5866; }
+.voz-says { margin: .4rem 0 0; color: var(--accent-dark); font-weight: bold; font-size: .92rem; }
 .crisis { margin: 0 0 .6rem; color: #8a2a1e; font-weight: bold; }
 .chips { display: flex; flex-wrap: wrap; gap: .4rem; }
 .chip {

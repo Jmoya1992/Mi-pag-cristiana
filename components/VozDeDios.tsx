@@ -107,6 +107,7 @@ export default function VozDeDios() {
                       También puedes hablar con tu pastor o con un profesional de la salud.
                     </p>
                   )}
+                  <p className="voz-says">Dios te dice en Su Palabra:</p>
                   {m.verses.map((v) => <VerseCard key={v.ref} v={v} />)}
                 </div>
               )
