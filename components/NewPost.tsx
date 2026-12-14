@@ -1,5 +1,6 @@
 "use client";
-import { useState } from "react";
+import { useRef, useState } from "react";
+import EmojiPicker from "./EmojiPicker";
 import { moderationMessage } from "@/lib/moderation";
 import { supabase, KIND_LABEL, type Kind } from "@/lib/supabase";
 
@@ -13,6 +14,7 @@ export default function NewPost({ onPosted }: { onPosted: () => void }) {
   const [anon, setAnon] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
+  const area = useRef<HTMLTextAreaElement>(null);
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
@@ -37,6 +39,7 @@ export default function NewPost({ onPosted }: { onPosted: () => void }) {
   return (
     <form className="composer" id="compartir" onSubmit={submit}>
       <textarea
+        ref={area}
         value={content}
         onChange={(e) => setContent(e.target.value)}
         maxLength={MAX}
@@ -54,6 +57,7 @@ export default function NewPost({ onPosted }: { onPosted: () => void }) {
         <p className="thought-note">☁️ Tu pensamiento flotará en el cielo de Refugio de Vida durante 24 horas, para que otros lo lean y se animen contigo. Después se guardará con cariño, pero ya no se verá en la página principal.</p>
       )}
       <div className="composer-row">
+        <EmojiPicker target={area} value={content} onChange={setContent} maxLength={MAX} />
         <select value={kind} onChange={(e) => setKind(e.target.value as Kind)}>
           {(Object.keys(KIND_LABEL) as Kind[]).map((k) => (
             <option key={k} value={k}>{KIND_LABEL[k]}</option>

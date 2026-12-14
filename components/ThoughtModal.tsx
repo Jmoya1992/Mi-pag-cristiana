@@ -3,6 +3,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import Avatar from "./Avatar";
+import EmojiPicker from "./EmojiPicker";
 import { moderationMessage } from "@/lib/moderation";
 import { OPEN_THOUGHT_EVENT, THOUGHT_POSTED_EVENT, type QuickKind } from "@/lib/pensar";
 import { supabase } from "@/lib/supabase";
@@ -123,6 +124,7 @@ export default function ThoughtModal() {
             />
             {t.note && <p className="thought-note">{t.note}</p>}
             <div className="composer-row">
+              <EmojiPicker target={area} value={text} onChange={setText} maxLength={t.max} />
               <label className="check">
                 <input type="checkbox" checked={anon} onChange={(e) => setAnon(e.target.checked)} />
                 Publicar como anónimo
