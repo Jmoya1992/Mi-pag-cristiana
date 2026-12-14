@@ -205,5 +205,24 @@ insert into public.banned_words (word, prefix) values
   ('hijodeput', true), ('hijaeput', true), ('malparid', true), ('gonorre', true), ('chingad', true),
   ('culer', true), ('gilipoll', true), ('imbecil', true), ('idiota', true), ('estupid', true),
   ('mongolic', true), ('cojud', true), ('pelotud', true), ('malnacid', true), ('conchetu', true),
-  ('conchatu', true), ('conchesu', true), ('porn', true), ('jodid', true), ('tarad', true)
+  ('conchatu', true), ('conchesu', true), ('porn', true), ('jodid', true), ('tarad', true),
+  -- ampliación: más variantes de Latinoamérica y España
+  ('putazo', false), ('puton', false), ('putona', false), ('putero', false), ('puteria', false), ('putisima', false),
+  ('mariconazo', false), ('maricona', false), ('perra', false), ('perras', false), ('zorron', false),
+  ('culo', false), ('culos', false), ('culiao', false), ('culiado', false), ('culiar', false),
+  ('cojon', false), ('cojones', false), ('ojete', false), ('joto', false), ('jotos', false),
+  ('mamada', false), ('mamadas', false), ('chingas', false), ('chingues', false), ('chingate', false),
+  ('baboso', false), ('babosa', false), ('tetona', false), ('tetonas', false), ('xxx', false),
+  ('pinga', false), ('pija', false), ('wey', false), ('guey', false), ('mmv', false), ('alv', false),
+  ('vergaz', true), ('vergot', true), ('mamaverg', true), ('mamaguev', true), ('mamahuev', true),
+  ('chupaverg', true), ('chupapij', true), ('chupaping', true), ('comeverg', true), ('careverg', true),
+  ('caraverg', true), ('chuchetu', true), ('chuchatu', true), ('chuchasu', true), ('cagad', true),
+  ('punet', true), ('triplehijueput', true), ('hijuemadr', true), ('hijaeput', true), ('desgraciad', true),
+  ('malcriad', true), ('mequetref', true), ('gonorre', true), ('carech', true), ('caremonda', true),
+  ('putamadr', true), ('putodefens', true), ('concha de tu', true), ('concha tu', true), ('chinga tu', true),
+  ('tu puta', true), ('imbesil', true), ('inbecil', true), ('cavron', true), ('mrda', false), ('vete a la mierd', true), ('anda a la mierd', true),
+  -- inglés
+  ('fuck', true), ('shit', true), ('bitch', true), ('asshole', true), ('motherf', true), ('cunt', true),
+  ('nigg', true), ('fagg', true), ('dick', false), ('dicks', false), ('whore', false), ('whores', false),
+  ('slut', false), ('sluts', false), ('wtf', false), ('stfu', false), ('pussy', false), ('cock', false)
 on conflict (word) do nothing;

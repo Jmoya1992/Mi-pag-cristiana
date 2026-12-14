@@ -1,5 +1,6 @@
 "use client";
 import Link from "next/link";
+import { tieneGroserias } from "@/lib/groserias";
 import PasswordInput from "@/components/PasswordInput";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
@@ -47,6 +48,7 @@ export default function Registro() {
   async function submit(e: React.FormEvent) {
     e.preventDefault();
     if (password.length < 8) return setError("La contraseña debe tener al menos 8 caracteres.");
+    if (tieneGroserias(name)) return setError("Ese nombre contiene palabras no permitidas.");
     setBusy(true);
     setError("");
     try {

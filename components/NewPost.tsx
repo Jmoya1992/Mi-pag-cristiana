@@ -1,6 +1,7 @@
 "use client";
 import { useRef, useState } from "react";
 import EmojiPicker from "./EmojiPicker";
+import { AVISO_GROSERIAS, tieneGroserias } from "@/lib/groserias";
 import { moderationMessage } from "@/lib/moderation";
 import { supabase, KIND_LABEL, type Kind } from "@/lib/supabase";
 
@@ -20,6 +21,7 @@ export default function NewPost({ onPosted }: { onPosted: () => void }) {
     e.preventDefault();
     const text = content.trim();
     if (!text) return;
+    if (tieneGroserias(text, highlight)) return setError(AVISO_GROSERIAS);
     setBusy(true);
     setError("");
     const { error } = await supabase.from("posts").insert({
@@ -35,6 +37,8 @@ export default function NewPost({ onPosted }: { onPosted: () => void }) {
     setAnon(false);
     onPosted();
   }
+
+  const ofensivo = tieneGroserias(content, highlight);
 
   return (
     <form className="composer" id="compartir" onSubmit={submit}>
@@ -70,11 +74,11 @@ export default function NewPost({ onPosted }: { onPosted: () => void }) {
           </label>
         )}
         <span className="muted counter">{content.length}/{MAX}</span>
-        <button className="btn" disabled={busy || !content.trim()}>
+        <button className="btn" disabled={busy || !content.trim() || ofensivo}>
           {busy ? "Publicando…" : "Publicar"}
         </button>
       </div>
-      {error && <p className="error">{error}</p>}
+      {ofensivo ? <p className="error">🚫 {AVISO_GROSERIAS}</p> : error && <p className="error">{error}</p>}
     </form>
   );
 }

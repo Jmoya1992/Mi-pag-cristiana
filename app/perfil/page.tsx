@@ -1,5 +1,6 @@
 "use client";
 import { useRouter } from "next/navigation";
+import { tieneGroserias } from "@/lib/groserias";
 import { useEffect, useState } from "react";
 import Avatar from "@/components/Avatar";
 import { checkImage, moderationMessage } from "@/lib/moderation";
@@ -69,6 +70,7 @@ export default function Perfil() {
     e.preventDefault();
     const n = name.trim();
     if (!n || !profile) return;
+    if (tieneGroserias(n)) return setError("Ese nombre contiene palabras no permitidas.");
     setBusy(true);
     const { error } = await supabase.from("profiles").update({ display_name: n }).eq("id", uid);
     setBusy(false);

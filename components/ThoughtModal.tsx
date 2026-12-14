@@ -4,6 +4,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import Avatar from "./Avatar";
 import EmojiPicker from "./EmojiPicker";
+import { AVISO_GROSERIAS, tieneGroserias } from "@/lib/groserias";
 import { moderationMessage } from "@/lib/moderation";
 import { OPEN_THOUGHT_EVENT, THOUGHT_POSTED_EVENT, type QuickKind } from "@/lib/pensar";
 import { supabase } from "@/lib/supabase";
@@ -75,6 +76,7 @@ export default function ThoughtModal() {
     e.preventDefault();
     const content = text.trim();
     if (!content) return;
+    if (tieneGroserias(content)) return setError(AVISO_GROSERIAS);
     const t = TEXTS[kind];
     setBusy(true);
     setError("");
@@ -91,6 +93,7 @@ export default function ThoughtModal() {
 
   if (!open) return null;
   const t = TEXTS[kind];
+  const ofensivo = tieneGroserias(text);
   const name = profile?.display_name ?? null;
 
   return (
@@ -133,11 +136,11 @@ export default function ThoughtModal() {
                 </label>
               )}
               <span className="muted counter">{text.length}/{t.max}</span>
-              <button className="btn" disabled={busy || !text.trim()}>
+              <button className="btn" disabled={busy || !text.trim() || ofensivo}>
                 {busy ? "Publicando…" : t.button}
               </button>
             </div>
-            {error && <p className="error">{error}</p>}
+            {ofensivo ? <p className="error">🚫 {AVISO_GROSERIAS}</p> : error && <p className="error">{error}</p>}
           </form>
         )}
       </div>
