@@ -4,11 +4,28 @@ import { usePathname, useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import Avatar from "./Avatar";
 import { moderationMessage } from "@/lib/moderation";
-import { OPEN_THOUGHT_EVENT, THOUGHT_POSTED_EVENT } from "@/lib/pensar";
+import { OPEN_THOUGHT_EVENT, THOUGHT_POSTED_EVENT, type QuickKind } from "@/lib/pensar";
 import { supabase } from "@/lib/supabase";
 import { useSession } from "@/lib/useSession";
 
-const MAX = 500;
+const TEXTS: Record<QuickKind, { title: string; placeholder: string; button: string; done: string; max: number; home: string }> = {
+  pensamiento: {
+    title: "¿Qué estás pensando?",
+    placeholder: "Escribe lo que Dios pone en tu corazón en este momento…",
+    button: "Publicar en una nube",
+    done: "☁️ ¡Listo! Tu pensamiento ya está en una nube en la página principal.",
+    max: 500,
+    home: "/",
+  },
+  testimonio: {
+    title: "Cuenta tu testimonio",
+    placeholder: "¿Qué hizo Dios en tu vida? Cuéntalo con tus palabras…",
+    button: "Publicar testimonio",
+    done: "🔥 ¡Gloria a Dios! Tu testimonio ya está publicado.",
+    max: 2000,
+    home: "/testimonios",
+  },
+};
 
 /** Cuadro rápido "¿Qué estás pensando?" que publica el pensamiento como una nube. */
 export default function ThoughtModal() {
@@ -16,6 +33,7 @@ export default function ThoughtModal() {
   const router = useRouter();
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
+  const [kind, setKind] = useState<QuickKind>("pensamiento");
   const [text, setText] = useState("");
   const [anon, setAnon] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -30,7 +48,10 @@ export default function ThoughtModal() {
   }, []);
 
   useEffect(() => {
-    const onOpen = () => setOpen(true);
+    const onOpen = (e: Event) => {
+      setKind((e as CustomEvent<QuickKind>).detail ?? "pensamiento");
+      setOpen(true);
+    };
     window.addEventListener(OPEN_THOUGHT_EVENT, onOpen);
     return () => window.removeEventListener(OPEN_THOUGHT_EVENT, onOpen);
   }, []);
@@ -51,38 +72,40 @@ export default function ThoughtModal() {
     e.preventDefault();
     const content = text.trim();
     if (!content) return;
+    const t = TEXTS[kind];
     setBusy(true);
     setError("");
-    const { error } = await supabase.from("posts").insert({ content, kind: "pensamiento", is_anonymous: anon });
+    const { error } = await supabase.from("posts").insert({ content, kind, is_anonymous: anon });
     setBusy(false);
     if (error) return setError(moderationMessage(error) ?? "No se pudo publicar. Intenta de nuevo.");
     setText("");
     setAnon(false);
     setDone(true);
     window.dispatchEvent(new Event(THOUGHT_POSTED_EVENT));
-    if (pathname !== "/") router.push("/");
+    if (pathname !== t.home && pathname !== "/") router.push(t.home);
     setTimeout(close, 1600);
   }
 
   if (!open) return null;
+  const t = TEXTS[kind];
   const name = profile?.display_name ?? null;
 
   return (
     <div className="overlay" onClick={close}>
-      <div className="modal thought" role="dialog" aria-modal="true" aria-labelledby="thought-title" onClick={(e) => e.stopPropagation()}>
+      <div className={`modal thought thought-${kind}`} role="dialog" aria-modal="true" aria-labelledby="thought-title" onClick={(e) => e.stopPropagation()}>
         <button className="modal-close" onClick={close} aria-label="Cerrar">×</button>
-        <h2 id="thought-title" className="thought-title">¿Qué estás pensando?</h2>
+        <h2 id="thought-title" className="thought-title">{t.title}</h2>
 
         {!session ? (
           <div className="thought-invite">
-            <p>Para publicar tu pensamiento en una nube necesitas una cuenta. Es gratis y toma un minuto.</p>
+            <p>Para publicar necesitas una cuenta. Es gratis y toma un minuto.</p>
             <div className="thought-actions">
               <Link href="/registro" className="btn" onClick={close}>Registrarme</Link>
               <Link href="/entrar" className="btn-outline" onClick={close}>Entrar</Link>
             </div>
           </div>
         ) : done ? (
-          <p className="thought-done">☁️ ¡Listo! Tu pensamiento ya está en una nube en la página principal.</p>
+          <p className="thought-done">{t.done}</p>
         ) : (
           <form onSubmit={submit}>
             <div className="thought-who">
@@ -93,18 +116,18 @@ export default function ThoughtModal() {
               ref={area}
               value={text}
               onChange={(e) => setText(e.target.value)}
-              maxLength={MAX}
+              maxLength={t.max}
               rows={5}
-              placeholder="Escribe lo que Dios pone en tu corazón en este momento…"
+              placeholder={t.placeholder}
             />
             <div className="composer-row">
               <label className="check">
                 <input type="checkbox" checked={anon} onChange={(e) => setAnon(e.target.checked)} />
                 Publicar como anónimo
               </label>
-              <span className="muted counter">{text.length}/{MAX}</span>
+              <span className="muted counter">{text.length}/{t.max}</span>
               <button className="btn" disabled={busy || !text.trim()}>
-                {busy ? "Publicando…" : "Publicar en una nube"}
+                {busy ? "Publicando…" : t.button}
               </button>
             </div>
             {error && <p className="error">{error}</p>}

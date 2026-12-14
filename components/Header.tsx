@@ -42,6 +42,7 @@ export default function Header() {
             Pensamientos
             <small className="side-item-sub">¿Qué estás pensando?</small>
           </button>
+          {item("/testimonios", "Testimonios", "Lo que Dios ha hecho")}
           {item("/biblia", "La voz de Dios", "Biblia")}
           <button className="side-item" onClick={() => { setMenu(false); openChat(); }}>{CHAT_NAME}</button>
           <details className="side-group" open={pathname.startsWith("/consejeria")}>
@@ -56,7 +57,7 @@ export default function Header() {
               {GAMES.map((g) => item(`/juegos/${g.slug}`, g.title))}
             </div>
           </details>
-          {session ? item("/#compartir", "Compartir testimonio") : item("/registro", "Compartir testimonio")}
+          <button className="side-item" onClick={() => { setMenu(false); openThought("testimonio"); }}>Compartir testimonio</button>
         </nav>
         <div className="side-user">
           {session ? (
