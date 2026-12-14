@@ -20,7 +20,9 @@ Red social cristiana: cualquiera lee los pensamientos y testimonios sin registra
 ## Puesta en marcha
 1. **GitHub**: crear cuenta en github.com y conectarla a Claude (Claude sube el código).
 2. **Supabase**: crear cuenta en supabase.com → New project (región más cercana, guardar la contraseña de la base de datos).
-   - Menú **SQL Editor** → New query → pegar todo `supabase/schema.sql` → **Run**.
+   - Menú **SQL Editor** → New query → pegar todo `supabase/schema.sql` → **Run**. Se puede ejecutar varias veces sin error.
+   - Si una ejecución anterior quedó a medias, ejecutar primero `supabase/reset.sql` (borra las tablas; solo mientras no haya datos reales).
+   - Desactivar el traductor del navegador en supabase.com: si traduce el código, la base de datos no lo entiende.
    - Menú **Project Settings → API**: copiar **Project URL** y la clave pública (**Publishable key** o **anon public**). Nunca usar la clave `secret` / `service_role`.
 3. **Vercel**: crear cuenta en vercel.com con "Continue with GitHub" → **Add New → Project** → importar `Mi-pag-cristiana`.
    - En **Environment Variables** agregar:
