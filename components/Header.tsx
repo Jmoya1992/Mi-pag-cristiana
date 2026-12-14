@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 import Avatar from "./Avatar";
 import { useSession } from "@/lib/useSession";
 import { COUNSEL } from "@/lib/consejeria";
-import { openChat } from "@/lib/vozDeDios";
+import { CHAT_NAME, openChat } from "@/lib/vozDeDios";
 
 /** Menú lateral (izquierda en computadora, desplegable en celular). */
 export default function Header() {
@@ -31,8 +31,8 @@ export default function Header() {
         <Link href="/" className="brand side-brand">Refugio de Vida</Link>
         <nav className="side-nav">
           {item("/", "Pensamientos")}
-          <button className="side-item" onClick={() => { setMenu(false); openChat(); }}>La voz de Dios</button>
-          {item("/biblia", "Biblia")}
+          {item("/voz-de-dios", "La voz de Dios")}
+          <button className="side-item" onClick={() => { setMenu(false); openChat(); }}>{CHAT_NAME}</button>
           <details className="side-group" open={pathname.startsWith("/consejeria")}>
             <summary className={`side-item${pathname.startsWith("/consejeria") ? " active" : ""}`}>Consejería</summary>
             <div className="side-sub">

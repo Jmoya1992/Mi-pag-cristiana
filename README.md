@@ -21,9 +21,9 @@ Red social cristiana: cualquiera lee los pensamientos y testimonios sin registra
 
 ## Funciones
 - Muro de "Pensamientos de fe": cada publicación es una nube con una frase destacada; al hacer clic se lee completa.
-- "La voz de Dios": chat que pregunta "¿Cómo te sientes hoy?" y responde con versículos de la Reina-Valera 1960 y una explicación "en palabras de hoy" escrita para el sitio (ver `scripts/versiculos/`). Gratis: no usa IA ni servicios externos.
+- "¿Cómo te sientes hoy?": chat que pregunta "¿Cómo te sientes hoy?" y responde con versículos de la Reina-Valera 1960 y una explicación "en palabras de hoy" escrita para el sitio (ver `scripts/versiculos/`). Gratis: no usa IA ni servicios externos.
 - Menú lateral (en celular, botón ☰).
-- Biblia completa: Reina-Valera 1909 (dominio público), en `public/biblia/rv1909/` (ver `scripts/biblia/`).
+- "La voz de Dios" (menú): Biblia completa Reina-Valera 1909 (dominio público), en `public/biblia/rv1909/` (ver `scripts/biblia/`).
 - Consejería: 10 temas con versículos, pasos, oración e ilustraciones de paz propias (editar en `scripts/consejeria/content.py`).
 - Juegos: "Adivina el personaje" y "Completa el versículo" (editar en `scripts/juegos/content.py`).
 - Las publicaciones nuevas aparecen solas cada 20 segundos, ordenadas de la más reciente a la más antigua.

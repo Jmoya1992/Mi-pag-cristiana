@@ -348,3 +348,4 @@ body { padding-left: 240px; }
 .blank { display: inline-block; min-width: 4.5rem; border-bottom: 2px solid var(--accent); text-align: center; font-style: normal; color: var(--accent-dark); }
 .blank.filled { font-weight: bold; }
 @media (max-width: 500px) { .options { grid-template-columns: 1fr; } .game-card { padding: 1.3rem 1.1rem; } }
+

@@ -1,5 +1,8 @@
 import { TOPICS, type Topic } from "./versiculos";
 
+/** Nombre del chat en el menú y en el botón flotante. */
+export const CHAT_NAME = "¿Cómo te sientes hoy?";
+
 export const OPEN_CHAT_EVENT = "abrir-voz-de-dios";
 export const openChat = () => window.dispatchEvent(new Event(OPEN_CHAT_EVENT));
 

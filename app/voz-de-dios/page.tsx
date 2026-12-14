@@ -5,7 +5,7 @@ import { BOOKS } from "@/lib/libros";
 const KEY = "biblia-ultima-lectura";
 const cache = new Map<number, string[][]>();
 
-export default function Biblia() {
+export default function VozDeDiosPage() {
   const [book, setBook] = useState(43);
   const [chapter, setChapter] = useState(1);
   const [verses, setVerses] = useState<string[] | null>(null);
@@ -61,8 +61,8 @@ export default function Biblia() {
   return (
     <div className="bible">
       <section className="intro">
-        <h1>Biblia</h1>
-        <p>Reina-Valera 1909 · dominio público</p>
+        <h1>La voz de Dios</h1>
+        <p>La Biblia completa · Reina-Valera 1909</p>
       </section>
 
       <div className="bible-controls">

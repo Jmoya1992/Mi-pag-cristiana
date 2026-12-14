@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { TOPICS, type Verse } from "@/lib/versiculos";
-import { findTopic, OPEN_CHAT_EVENT, QUICK_FEELINGS, shuffle } from "@/lib/vozDeDios";
+import { CHAT_NAME, findTopic, OPEN_CHAT_EVENT, QUICK_FEELINGS, shuffle } from "@/lib/vozDeDios";
 
 type Msg =
   | { from: "user"; text: string }
@@ -67,18 +67,18 @@ export default function VozDeDios() {
   return (
     <>
       {!open && (
-        <button className="voz-fab" onClick={() => setOpen(true)} aria-label="Abrir La voz de Dios">
+        <button className="voz-fab" onClick={() => setOpen(true)} aria-label={`Abrir ${CHAT_NAME}`}>
           <span className="voz-fab-icon" aria-hidden="true">✦</span>
-          <span>La voz de Dios</span>
+          <span>{CHAT_NAME}</span>
         </button>
       )}
 
       {open && (
-        <section className="voz" role="dialog" aria-label="La voz de Dios">
+        <section className="voz" role="dialog" aria-label={CHAT_NAME}>
           <header className="voz-head">
             <div>
-              <strong>La voz de Dios</strong>
-              <div className="voz-sub">Versículos de la Biblia para tu corazón</div>
+              <strong>Palabra para tu corazón</strong>
+              <div className="voz-sub">Versículos de la Biblia según lo que vives</div>
             </div>
             <button className="modal-close" onClick={() => setOpen(false)} aria-label="Cerrar">×</button>
           </header>
