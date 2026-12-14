@@ -526,3 +526,12 @@ strong, b { font-weight: 800; }
   background: #fff8dc; border-left: 4px solid var(--gold); color: #4a3c00; font-weight: 600;
 }
 .thought-title { padding-right: 2.2rem; }
+.pass-wrap { position: relative; display: block; }
+.pass-wrap input { width: 100%; padding-right: 5.4rem !important; }
+.pass-toggle {
+  position: absolute; top: 50%; right: .35rem; transform: translateY(-50%);
+  display: inline-flex; align-items: center; gap: .3rem; padding: .3rem .6rem; border-radius: 999px;
+  border: none; background: #eef3ff; color: var(--accent); font-weight: 800; font-size: .85rem; cursor: pointer;
+}
+.pass-toggle:hover { background: #fff3c4; color: var(--navy); }
+.pass-toggle:focus-visible { outline: 3px solid var(--gold); }

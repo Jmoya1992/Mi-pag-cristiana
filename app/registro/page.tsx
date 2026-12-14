@@ -1,5 +1,6 @@
 "use client";
 import Link from "next/link";
+import PasswordInput from "@/components/PasswordInput";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import Avatar from "@/components/Avatar";
@@ -108,7 +109,7 @@ export default function Registro() {
       </div>
       <label>Nombre<input required maxLength={60} value={name} onChange={(e) => setName(e.target.value)} autoComplete="name" /></label>
       <label>Correo<input type="email" required value={email} onChange={(e) => setEmail(e.target.value)} autoComplete="email" /></label>
-      <label>Contraseña (mínimo 8)<input type="password" required minLength={8} value={password} onChange={(e) => setPassword(e.target.value)} autoComplete="new-password" /></label>
+      <label>Contraseña (mínimo 8)<PasswordInput required minLength={8} value={password} onChange={(e) => setPassword(e.target.value)} autoComplete="new-password" /></label>
       <p className="muted small">Si no subes foto, se mostrará la inicial de tu nombre. Al publicar podrás elegir aparecer como anónimo.</p>
       {error && <p className="error">{error}</p>}
       <button className="btn" disabled={busy || checking}>{busy ? "Creando…" : "Crear cuenta"}</button>
