@@ -7,6 +7,7 @@ import { useSession } from "@/lib/useSession";
 import { COUNSEL } from "@/lib/consejeria";
 import { GAMES } from "@/lib/juegosLista";
 import { CHAT_NAME, openChat } from "@/lib/vozDeDios";
+import { openThought } from "@/lib/pensar";
 
 /** Menú lateral (izquierda en computadora, desplegable en celular). */
 export default function Header() {
@@ -34,7 +35,13 @@ export default function Header() {
       <aside className={`sidebar${menu ? " open" : ""}`}>
         <Link href="/" className="brand side-brand">Refugio de Vida</Link>
         <nav className="side-nav">
-          {item("/", "Pensamientos")}
+          <button
+            className={`side-item${pathname === "/" ? " active" : ""}`}
+            onClick={() => { setMenu(false); openThought(); }}
+          >
+            Pensamientos
+            <small className="side-item-sub">¿Qué estás pensando?</small>
+          </button>
           {item("/biblia", "La voz de Dios", "Biblia")}
           <button className="side-item" onClick={() => { setMenu(false); openChat(); }}>{CHAT_NAME}</button>
           <details className="side-group" open={pathname.startsWith("/consejeria")}>

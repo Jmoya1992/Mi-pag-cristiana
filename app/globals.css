@@ -172,7 +172,7 @@ body { padding-left: 240px; }
 
 /* ---------- Ventana de lectura ---------- */
 .overlay {
-  position: fixed; inset: 0; z-index: 50; display: flex; align-items: center; justify-content: center;
+  position: fixed; inset: 0; z-index: 70; display: flex; align-items: center; justify-content: center;
   padding: 1.25rem; background: rgba(190, 215, 238, .55);
   backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
   animation: fade .2s ease;
@@ -390,3 +390,16 @@ body { padding-left: 240px; }
 .swatch { width: 18px; height: 18px; border-radius: 5px; border: 1px solid rgba(0,0,0,.12); display: inline-block; }
 .swatch.round { border-radius: 50%; }
 @media (max-width: 700px) { .chip-label { width: 100%; } }
+
+/* ---------- ¿Qué estás pensando? ---------- */
+.thought { max-width: 560px; }
+.thought-title { margin: 0 0 1rem; font-weight: normal; font-size: 1.6rem; color: var(--accent-dark); }
+.thought-who { display: flex; align-items: center; gap: .6rem; margin-bottom: .7rem; font-weight: bold; }
+.thought textarea {
+  width: 100%; resize: vertical; padding: .9rem 1rem; border-radius: 20px; border: 1.5px solid #d3e2f0;
+  font-size: 1.08rem; background: #f7fbff; margin-bottom: .6rem;
+}
+.thought textarea:focus { outline: none; border-color: var(--accent); background: #fff; }
+.thought-invite p { margin: 0 0 1rem; }
+.thought-actions { display: flex; gap: .6rem; flex-wrap: wrap; }
+.thought-done { font-size: 1.1rem; margin: .5rem 0; }

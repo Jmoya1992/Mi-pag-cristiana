@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Header from "@/components/Header";
+import ThoughtModal from "@/components/ThoughtModal";
 import VozDeDios from "@/components/VozDeDios";
 import "./globals.css";
 
@@ -22,6 +23,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Header />
         <main className="container">{children}</main>
         <VozDeDios />
+        <ThoughtModal />
       </body>
     </html>
   );

@@ -7,6 +7,7 @@ import NewPost from "@/components/NewPost";
 import PostModal from "@/components/PostModal";
 import { supabase, type FeedPost } from "@/lib/supabase";
 import { useSession } from "@/lib/useSession";
+import { THOUGHT_POSTED_EVENT } from "@/lib/pensar";
 
 const PAGE = 24;
 const REFRESH_MS = 20000;
@@ -38,22 +39,28 @@ export default function Home() {
     load();
   }, [load, userId]);
 
-  // Cada 20 segundos trae las publicaciones nuevas y las coloca primero, con una animación de llegada
-  useEffect(() => {
-    const t = setInterval(async () => {
-      if (document.hidden) return;
-      const { data } = await supabase.from("feed").select("*").order("created_at", { ascending: false }).limit(PAGE);
-      if (!data) return;
-      setPosts((prev) => {
-        const known = new Set(prev.map((p) => p.id));
-        const incoming = (data as FeedPost[]).filter((p) => !known.has(p.id));
-        if (!incoming.length) return prev;
-        setFresh(new Set(incoming.map((p) => p.id)));
-        return [...incoming, ...prev].sort((a, b) => b.created_at.localeCompare(a.created_at));
-      });
-    }, REFRESH_MS);
-    return () => clearInterval(t);
+  // Trae las publicaciones nuevas y las coloca primero, con una animación de llegada
+  const refresh = useCallback(async () => {
+    const { data } = await supabase.from("feed").select("*").order("created_at", { ascending: false }).limit(PAGE);
+    if (!data) return;
+    setPosts((prev) => {
+      const known = new Set(prev.map((p) => p.id));
+      const incoming = (data as FeedPost[]).filter((p) => !known.has(p.id));
+      if (!incoming.length) return prev;
+      setFresh(new Set(incoming.map((p) => p.id)));
+      return [...incoming, ...prev].sort((a, b) => b.created_at.localeCompare(a.created_at));
+    });
   }, []);
+
+  // Cada 20 segundos, y al instante cuando alguien publica desde "¿Qué estás pensando?"
+  useEffect(() => {
+    const t = setInterval(() => !document.hidden && refresh(), REFRESH_MS);
+    window.addEventListener(THOUGHT_POSTED_EVENT, refresh);
+    return () => {
+      clearInterval(t);
+      window.removeEventListener(THOUGHT_POSTED_EVENT, refresh);
+    };
+  }, [refresh]);
 
   return (
     <>
