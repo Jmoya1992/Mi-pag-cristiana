@@ -1,0 +1,75 @@
+"use client";
+import Link from "next/link";
+import { useCallback, useEffect, useState } from "react";
+import NewPost from "@/components/NewPost";
+import PostCard from "@/components/PostCard";
+import { supabase, type FeedPost } from "@/lib/supabase";
+import { useSession } from "@/lib/useSession";
+
+const PAGE = 20;
+
+export default function Home() {
+  const { session } = useSession();
+  const [posts, setPosts] = useState<FeedPost[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [hasMore, setHasMore] = useState(false);
+  const [error, setError] = useState("");
+
+  const load = useCallback(async (before?: string) => {
+    let q = supabase.from("feed").select("*").order("created_at", { ascending: false }).limit(PAGE);
+    if (before) q = q.lt("created_at", before);
+    const { data, error } = await q;
+    setLoading(false);
+    if (error) return setError("No se pudieron cargar las publicaciones.");
+    setError("");
+    const rows = (data ?? []) as FeedPost[];
+    setPosts((prev) => (before ? [...prev, ...rows] : rows));
+    setHasMore(rows.length === PAGE);
+  }, []);
+
+  // Recargar al entrar/salir para actualizar "Borrar" en las publicaciones propias
+  const userId = session?.user.id;
+  useEffect(() => {
+    load();
+  }, [load, userId]);
+
+  return (
+    <>
+      <section className="intro">
+        <h1>Pensamientos de fe</h1>
+        <p className="muted">Testimonios y experiencias con Dios, compartidos por la comunidad.</p>
+      </section>
+
+      {session ? (
+        <NewPost onPosted={() => load()} />
+      ) : (
+        <div className="invite">
+          <Link href="/registro">Regístrate</Link> o <Link href="/entrar">entra</Link> para compartir tu testimonio.
+        </div>
+      )}
+
+      {loading && <p className="muted center">Cargando…</p>}
+      {error && <p className="error center">{error}</p>}
+      {!loading && !error && posts.length === 0 && (
+        <p className="muted center">Aún no hay publicaciones. Sé el primero en compartir.</p>
+      )}
+
+      <div className="feed">
+        {posts.map((p) => (
+          <PostCard
+            key={p.id}
+            post={p}
+            loggedIn={!!session}
+            onDeleted={(id) => setPosts((prev) => prev.filter((x) => x.id !== id))}
+          />
+        ))}
+      </div>
+
+      {hasMore && (
+        <button className="btn-outline more" onClick={() => load(posts[posts.length - 1].created_at)}>
+          Ver más
+        </button>
+      )}
+    </>
+  );
+}

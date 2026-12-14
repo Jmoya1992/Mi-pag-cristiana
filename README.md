@@ -1,2 +1,39 @@
-# Mi-pag-cristiana
-El proyecto es crear una pagina Cristiana para que sea de ayuda a todo aquel que necesite un guía y todo aquel que este pasando un problema sea acudiendo a la pagina y refugiarse en Dios
+# Refugio de Vida
+
+Red social cristiana: cualquiera lee los pensamientos y testimonios sin registrarse; quien se registra puede publicar con su nombre o como anónimo, con foto o con la inicial de su nombre.
+
+## Tecnología (gratis para empezar)
+- **Next.js**: la página web.
+- **Supabase**: cuentas de usuario, base de datos y fotos.
+- **Vercel**: publica la página en internet.
+- **GitHub**: guarda el código.
+
+## Seguridad incluida
+- Solo usuarios registrados publican; cada uno solo borra o edita lo suyo.
+- Las publicaciones anónimas nunca revelan al autor, ni siquiera en los datos internos que recibe el navegador.
+- Fotos: solo JPG, PNG o WEBP, máximo 2 MB; cada usuario solo puede subir a su propia carpeta.
+- Confirmación de correo al registrarse (activada por defecto en Supabase).
+- Moderación básica: botón "Reportar"; con 3 reportes la publicación se oculta sola.
+
+## Puesta en marcha
+1. **GitHub**: crear cuenta en github.com y conectarla a Claude (Claude sube el código).
+2. **Supabase**: crear cuenta en supabase.com → New project (región más cercana, guardar la contraseña de la base de datos).
+   - Menú **SQL Editor** → New query → pegar todo `supabase/schema.sql` → **Run**.
+   - Menú **Project Settings → API**: copiar **Project URL** y la clave pública (**Publishable key** o **anon public**). Nunca usar la clave `secret` / `service_role`.
+3. **Vercel**: crear cuenta en vercel.com con "Continue with GitHub" → **Add New → Project** → importar `Mi-pag-cristiana`.
+   - En **Environment Variables** agregar:
+     - `NEXT_PUBLIC_SUPABASE_URL` = Project URL
+     - `NEXT_PUBLIC_SUPABASE_ANON_KEY` = clave pública
+   - **Deploy**. Vercel entrega la dirección (por ejemplo `refugio-de-vida.vercel.app`).
+4. **Supabase → Authentication → URL Configuration**: en **Site URL** pegar la dirección de Vercel → Save (así el enlace del correo de confirmación lleva a la página).
+
+## Probar en la computadora (opcional)
+```bash
+cp .env.example .env.local   # y completar los dos valores
+npm install
+npm run dev                  # abrir http://localhost:3000
+```
+
+## Límites del plan gratuito
+- Supabase pausa el proyecto tras 7 días sin visitas (se reactiva desde su panel).
+- El correo incluido de Supabase envía pocos mensajes por hora; con más usuarios conviene configurar un servicio de correo propio (SMTP).
