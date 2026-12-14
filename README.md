@@ -1,5 +1,7 @@
 # Refugio de Vida
 
+El proyecto es crear una pagina Cristiana para que sea de ayuda a todo aquel que necesite un guía y todo aquel que este pasando un problema sea acudiendo a la pagina y refugiarse en Dios.
+
 Red social cristiana: cualquiera lee los pensamientos y testimonios sin registrarse; quien se registra puede publicar con su nombre o como anónimo, con foto o con la inicial de su nombre.
 
 ## Tecnología (gratis para empezar)
