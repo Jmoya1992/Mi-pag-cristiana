@@ -8,6 +8,7 @@ import { supabase, type FeedPost } from "@/lib/supabase";
 import { useSession } from "@/lib/useSession";
 
 const PAGE = 24;
+const REFRESH_MS = 20000;
 
 export default function Home() {
   const { session } = useSession();
@@ -16,6 +17,7 @@ export default function Home() {
   const [loading, setLoading] = useState(true);
   const [hasMore, setHasMore] = useState(false);
   const [error, setError] = useState("");
+  const [fresh, setFresh] = useState<Set<number>>(new Set());
 
   const load = useCallback(async (before?: string) => {
     let q = supabase.from("feed").select("*").order("created_at", { ascending: false }).limit(PAGE);
@@ -34,6 +36,23 @@ export default function Home() {
   useEffect(() => {
     load();
   }, [load, userId]);
+
+  // Cada 20 segundos trae las publicaciones nuevas y las coloca primero, con una animación de llegada
+  useEffect(() => {
+    const t = setInterval(async () => {
+      if (document.hidden) return;
+      const { data } = await supabase.from("feed").select("*").order("created_at", { ascending: false }).limit(PAGE);
+      if (!data) return;
+      setPosts((prev) => {
+        const known = new Set(prev.map((p) => p.id));
+        const incoming = (data as FeedPost[]).filter((p) => !known.has(p.id));
+        if (!incoming.length) return prev;
+        setFresh(new Set(incoming.map((p) => p.id)));
+        return [...incoming, ...prev].sort((a, b) => b.created_at.localeCompare(a.created_at));
+      });
+    }, REFRESH_MS);
+    return () => clearInterval(t);
+  }, []);
 
   return (
     <>
@@ -58,7 +77,7 @@ export default function Home() {
 
       <div className="sky-grid">
         {posts.map((p, i) => (
-          <Cloud key={p.id} post={p} index={i} onOpen={setOpen} />
+          <Cloud key={p.id} post={p} index={i} isNew={fresh.has(p.id)} onOpen={setOpen} />
         ))}
       </div>
 

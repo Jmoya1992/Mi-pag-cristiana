@@ -17,6 +17,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <span className="bg-cloud c1" />
           <span className="bg-cloud c2" />
           <span className="bg-cloud c3" />
+          <span className="bg-cloud c4" />
         </div>
         <Header />
         <main className="container">{children}</main>

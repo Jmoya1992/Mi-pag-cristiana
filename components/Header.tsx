@@ -4,6 +4,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import Avatar from "./Avatar";
 import { useSession } from "@/lib/useSession";
+import { COUNSEL } from "@/lib/consejeria";
 import { openChat } from "@/lib/vozDeDios";
 
 /** Menú lateral (izquierda en computadora, desplegable en celular). */
@@ -15,7 +16,7 @@ export default function Header() {
   useEffect(() => setMenu(false), [pathname]);
 
   const item = (href: string, label: string) => (
-    <Link href={href} className={`side-item${pathname === href ? " active" : ""}`}>{label}</Link>
+    <Link key={href} href={href} className={`side-item${pathname === href ? " active" : ""}`}>{label}</Link>
   );
 
   return (
@@ -31,6 +32,14 @@ export default function Header() {
         <nav className="side-nav">
           {item("/", "Pensamientos")}
           <button className="side-item" onClick={() => { setMenu(false); openChat(); }}>La voz de Dios</button>
+          {item("/biblia", "Biblia")}
+          <details className="side-group" open={pathname.startsWith("/consejeria")}>
+            <summary className={`side-item${pathname.startsWith("/consejeria") ? " active" : ""}`}>Consejería</summary>
+            <div className="side-sub">
+              {COUNSEL.map((c) => item(`/consejeria/${c.slug}`, c.title))}
+            </div>
+          </details>
+          {item("/juegos", "Juegos")}
           {session ? item("/#compartir", "Compartir testimonio") : item("/registro", "Compartir testimonio")}
         </nav>
         <div className="side-user">
