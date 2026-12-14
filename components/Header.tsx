@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import Avatar from "./Avatar";
 import { useSession } from "@/lib/useSession";
 import { COUNSEL } from "@/lib/consejeria";
+import { GAMES } from "@/lib/juegosLista";
 import { CHAT_NAME, openChat } from "@/lib/vozDeDios";
 
 /** Menú lateral (izquierda en computadora, desplegable en celular). */
@@ -42,7 +43,12 @@ export default function Header() {
               {COUNSEL.map((c) => item(`/consejeria/${c.slug}`, c.title))}
             </div>
           </details>
-          {item("/juegos", "Juegos")}
+          <details className="side-group" open={pathname.startsWith("/juegos")}>
+            <summary className={`side-item${pathname.startsWith("/juegos") ? " active" : ""}`}>Juegos cristianos</summary>
+            <div className="side-sub">
+              {GAMES.map((g) => item(`/juegos/${g.slug}`, g.title))}
+            </div>
+          </details>
           {session ? item("/#compartir", "Compartir testimonio") : item("/registro", "Compartir testimonio")}
         </nav>
         <div className="side-user">

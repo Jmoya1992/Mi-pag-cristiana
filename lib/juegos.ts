@@ -290,8 +290,8 @@ export const PEOPLE: Person[] = [
 export const VERSES: VerseQ[] = [
   {
     "ref": "Juan 3:16",
-    "before": "Porque de tal manera amó Dios al mundo, que ha dado á su Hijo ",
-    "after": ", para que todo aquel que en él cree, no se pierda, mas tenga vida eterna.",
+    "before": "Porque de tal manera amó Dios al mundo, que ha dado a su Hijo ",
+    "after": ", para que todo aquel que en Él cree, no se pierda, mas tenga vida eterna.",
     "answer": "unigénito",
     "wrong": [
       "amado",
@@ -334,7 +334,7 @@ export const VERSES: VerseQ[] = [
   },
   {
     "ref": "Mateo 11:28",
-    "before": "Venid á mí todos los que estáis trabajados y cargados, que yo os haré ",
+    "before": "Venid a mí todos los que estáis trabajados y cargados, que yo os haré ",
     "after": ".",
     "answer": "descansar",
     "wrong": [
@@ -356,7 +356,7 @@ export const VERSES: VerseQ[] = [
   },
   {
     "ref": "Isaías 40:31",
-    "before": "Mas los que esperan á Jehová tendrán nuevas fuerzas; levantarán las alas como ",
+    "before": "Mas los que esperan a Jehová tendrán nuevas fuerzas; levantarán las alas como ",
     "after": ", correrán, y no se cansarán, caminarán, y no se fatigarán.",
     "answer": "águilas",
     "wrong": [
@@ -368,7 +368,7 @@ export const VERSES: VerseQ[] = [
   {
     "ref": "Salmos 119:105",
     "before": "",
-    "after": " es á mis pies tu palabra, Y lumbrera á mi camino.",
+    "after": " es a mis pies tu palabra, Y lumbrera a mi camino.",
     "answer": "Lámpara",
     "wrong": [
       "Espada",
@@ -401,7 +401,7 @@ export const VERSES: VerseQ[] = [
   {
     "ref": "Jeremías 33:3",
     "before": "",
-    "after": " á mí, y te responderé, y te enseñaré cosas grandes y dificultosas que tú no sabes.",
+    "after": " a mí, y te responderé, y te enseñaré cosas grandes y dificultosas que tú no sabes.",
     "answer": "Clama",
     "wrong": [
       "Mira",
@@ -433,7 +433,7 @@ export const VERSES: VerseQ[] = [
   },
   {
     "ref": "1 Juan 4:8",
-    "before": "El que no ama, no conoce á Dios; porque Dios es ",
+    "before": "El que no ama, no conoce a Dios; porque Dios es ",
     "after": ".",
     "answer": "amor",
     "wrong": [
@@ -506,6 +506,130 @@ export const VERSES: VerseQ[] = [
       "calles",
       "detengas",
       "escondas"
+    ]
+  }
+];
+
+export type Quote = { ref: string; quote: string; answer: string; wrong: string[] };
+export const QUOTES: Quote[] = [
+  {
+    "ref": "Isaías 6:8",
+    "quote": "Heme aquí, envíame a mí.",
+    "answer": "Isaías",
+    "wrong": [
+      "Jeremías",
+      "Moisés",
+      "Jonás"
+    ]
+  },
+  {
+    "ref": "Rut 1:16",
+    "quote": "Tu pueblo será mi pueblo, y tu Dios mi Dios.",
+    "answer": "Rut",
+    "wrong": [
+      "Noemí",
+      "Ester",
+      "Ana"
+    ]
+  },
+  {
+    "ref": "Josué 24:15",
+    "quote": "yo y mi casa serviremos a Jehová.",
+    "answer": "Josué",
+    "wrong": [
+      "Moisés",
+      "David",
+      "Caleb"
+    ]
+  },
+  {
+    "ref": "Génesis 4:9",
+    "quote": "¿soy yo guarda de mi hermano?",
+    "answer": "Caín",
+    "wrong": [
+      "Abel",
+      "Esaú",
+      "Judá"
+    ]
+  },
+  {
+    "ref": "Job 1:21",
+    "quote": "Jehová dio, y Jehová quitó: sea el nombre de Jehová bendito.",
+    "answer": "Job",
+    "wrong": [
+      "David",
+      "Abraham",
+      "Elías"
+    ]
+  },
+  {
+    "ref": "Mateo 16:16",
+    "quote": "Tú eres el Cristo, el Hijo del Dios viviente.",
+    "answer": "Pedro",
+    "wrong": [
+      "Juan",
+      "Tomás",
+      "Andrés"
+    ]
+  },
+  {
+    "ref": "Juan 20:28",
+    "quote": "¡Señor mío, y Dios mío!",
+    "answer": "Tomás",
+    "wrong": [
+      "Pedro",
+      "Felipe",
+      "Natanael"
+    ]
+  },
+  {
+    "ref": "Lucas 1:38",
+    "quote": "He aquí la sierva del Señor; hágase a mí conforme a tu palabra.",
+    "answer": "María",
+    "wrong": [
+      "Elisabet",
+      "Ana",
+      "Marta"
+    ]
+  },
+  {
+    "ref": "1 Samuel 3:10",
+    "quote": "Habla, que tu siervo oye.",
+    "answer": "Samuel",
+    "wrong": [
+      "Elí",
+      "David",
+      "Saúl"
+    ]
+  },
+  {
+    "ref": "Ester 4:16",
+    "quote": "y si perezco, que perezca",
+    "answer": "Ester",
+    "wrong": [
+      "Rut",
+      "Débora",
+      "Abigail"
+    ]
+  },
+  {
+    "ref": "Juan 3:30",
+    "quote": "A Él conviene crecer, mas a mí menguar.",
+    "answer": "Juan el Bautista",
+    "wrong": [
+      "Pedro",
+      "Pablo",
+      "Juan el apóstol"
+    ]
+  },
+  {
+    "ref": "Filipenses 1:21",
+    "quote": "para mí el vivir es Cristo, y el morir es ganancia",
+    "answer": "Pablo",
+    "wrong": [
+      "Pedro",
+      "Timoteo",
+      "Juan"
     ]
   }
 ];

@@ -102,7 +102,7 @@ export default function Biblia() {
         </div>
       </article>
       <p className="legal center">
-        Texto: Reina-Valera 1909, de dominio público, con su ortografía original (por ejemplo, «á» en lugar de «a»).
+        Texto: Reina-Valera 1909, de dominio público (edición con acentuación actual).
       </p>
     </div>
   );

@@ -45,3 +45,19 @@ VERSICULOS = [
   (19, "Salmos", 118, 24, "día", ["año", "tiempo", "monte"]),
   (6, "Josué", 1, 9, "esfuerces", ["calles", "detengas", "escondas"]),
 ]
+
+# ¿Quién lo dijo? (RV1909): libro, nombre, cap, vers, fragmento exacto que se muestra, quién lo dijo, opciones falsas
+FRASES = [
+  (23, "Isaías", 6, 8, "Heme aquí, envíame a mí.", "Isaías", ["Jeremías", "Moisés", "Jonás"]),
+  (8, "Rut", 1, 16, "Tu pueblo será mi pueblo, y tu Dios mi Dios.", "Rut", ["Noemí", "Ester", "Ana"]),
+  (6, "Josué", 24, 15, "yo y mi casa serviremos a Jehová.", "Josué", ["Moisés", "David", "Caleb"]),
+  (1, "Génesis", 4, 9, "¿soy yo guarda de mi hermano?", "Caín", ["Abel", "Esaú", "Judá"]),
+  (18, "Job", 1, 21, "Jehová dio, y Jehová quitó: sea el nombre de Jehová bendito.", "Job", ["David", "Abraham", "Elías"]),
+  (40, "Mateo", 16, 16, "Tú eres el Cristo, el Hijo del Dios viviente.", "Pedro", ["Juan", "Tomás", "Andrés"]),
+  (43, "Juan", 20, 28, "¡Señor mío, y Dios mío!", "Tomás", ["Pedro", "Felipe", "Natanael"]),
+  (42, "Lucas", 1, 38, "He aquí la sierva del Señor; hágase a mí conforme a tu palabra.", "María", ["Elisabet", "Ana", "Marta"]),
+  (9, "1 Samuel", 3, 10, "Habla, que tu siervo oye.", "Samuel", ["Elí", "David", "Saúl"]),
+  (17, "Ester", 4, 16, "y si perezco, que perezca", "Ester", ["Rut", "Débora", "Abigail"]),
+  (43, "Juan", 3, 30, "A Él conviene crecer, mas a mí menguar.", "Juan el Bautista", ["Pedro", "Pablo", "Juan el apóstol"]),
+  (50, "Filipenses", 1, 21, "para mí el vivir es Cristo, y el morir es ganancia", "Pablo", ["Pedro", "Timoteo", "Juan"]),
+]
