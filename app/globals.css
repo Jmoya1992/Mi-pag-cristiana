@@ -601,3 +601,9 @@ strong, b { font-weight: 800; }
   background: var(--gold); color: var(--navy); font-weight: 800; font-size: .9rem; text-decoration: none; white-space: nowrap;
 }
 .topbar .brand { font-size: 1.05rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.side-home {
+  justify-content: center; text-align: center; width: 55%; margin: 0 auto .4rem; padding: .35rem .8rem;
+  font-size: .92rem; border-radius: 999px; border: 2px solid var(--gold); color: #fff;
+}
+.side-home.active { border-color: var(--gold); }
+.home-pill { justify-content: center; text-align: center; padding: .2rem .7rem; font-size: .8rem; min-width: 64px; }
