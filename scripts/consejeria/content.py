@@ -109,3 +109,23 @@ c("masturbacion", "Masturbación", "pradera",
      "Si caes, no te hundas en la culpa. Levántate, pide perdón y sigue adelante.",
      "Si se ha vuelto algo compulsivo, busca ayuda pastoral o profesional."])],
   "Señor, te entrego mis pensamientos y mi cuerpo. Líbrame de la lujuria y de la vergüenza. Dame dominio propio y llena mi mente de lo que es puro y bueno. Gracias porque en Cristo no hay condenación. Amén.")
+
+c("ateismo", "Ateísmo", "noche-estrellada",
+  "Muchas personas dudan de que Dios exista, y sus preguntas merecen respeto. La Biblia no esquiva esas preguntas: señala la creación, la conciencia y, sobre todo, a Jesús resucitado, y nos pide responder con mansedumbre, no con discusiones.",
+  [("Salmos",19,1,1), ("Romanos",1,20,20), ("Romanos",2,14,15), ("Hechos",17,26,27), ("1 Corintios",15,3,6), ("Juan",20,27,29), ("Hebreos",11,6,6), ("1 Pedro",3,15,15)],
+  [("Lo que la Biblia responde", [
+     "La creación: el orden y la belleza del universo apuntan a un Creador (Salmos 19:1; Romanos 1:20).",
+     "La conciencia: todos llevamos dentro un sentido del bien y del mal que no inventamos nosotros (Romanos 2:14-15).",
+     "La resurrección: el cristianismo se basa en un hecho histórico que se puede investigar. Jesús resucitó y fue visto por más de quinientas personas (1 Corintios 15:3-6).",
+     "La búsqueda: Dios no está lejos de nadie, y quien lo busca con sinceridad lo encuentra (Hechos 17:27; Hebreos 11:6)."]),
+   ("Cómo hablar con alguien que no cree", [
+     "Escucha primero. Pregunta qué lo llevó a dejar de creer; muchas veces hay una herida detrás.",
+     "Responde con mansedumbre y respeto, como pide 1 Pedro 3:15. No se trata de ganar una discusión.",
+     "Comparte lo que Dios ha hecho en tu vida. Un testimonio sincero tiene mucho peso.",
+     "Invítalo a leer por sí mismo el Evangelio de Juan.",
+     "Ora por esa persona y sé paciente: la fe es obra de Dios, no de nuestros argumentos."]),
+   ("Si eres tú quien duda", [
+     "Dudar no te aleja de Dios. Tomás dudó y Jesús le mostró sus heridas, en lugar de rechazarlo (Juan 20:27-29).",
+     "Lleva tus preguntas a Dios con honestidad y búscalo de verdad.",
+     "Conversa con un pastor o un creyente maduro que te escuche sin juzgarte."])],
+  "Dios, si estás ahí, muéstrate a mí. Quiero conocer la verdad. Abre mis ojos y mi corazón, y ayúdame a encontrarte. Y a los que creemos, danos amor y paciencia para responder con respeto. Amén.")

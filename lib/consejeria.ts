@@ -1,7 +1,7 @@
 // Generado por scripts/consejeria/gen.py. Editar el contenido en scripts/consejeria/content.py.
 // Texto bíblico: Reina-Valera 1960™ © Sociedades Bíblicas en América Latina, 1960.
 // Derechos renovados 1988, Sociedades Bíblicas Unidas. Utilizado con permiso.
-// Versículos RVR1960 únicos en todo el sitio: 149 (límite sin permiso escrito: 500).
+// Versículos RVR1960 únicos en todo el sitio: 164 (límite sin permiso escrito: 500).
 
 export type Counsel = {
   slug: string;
@@ -412,6 +412,77 @@ export const COUNSEL: Counsel[] = [
       }
     ],
     "prayer": "Señor, te entrego mis pensamientos y mi cuerpo. Líbrame de la lujuria y de la vergüenza. Dame dominio propio y llena mi mente de lo que es puro y bueno. Gracias porque en Cristo no hay condenación. Amén.",
+    "help": null
+  },
+  {
+    "slug": "ateismo",
+    "title": "Ateísmo",
+    "scene": "noche-estrellada",
+    "intro": "Muchas personas dudan de que Dios exista, y sus preguntas merecen respeto. La Biblia no esquiva esas preguntas: señala la creación, la conciencia y, sobre todo, a Jesús resucitado, y nos pide responder con mansedumbre, no con discusiones.",
+    "verses": [
+      {
+        "ref": "Salmos 19:1",
+        "text": "Los cielos cuentan la gloria de Dios, Y el firmamento anuncia la obra de sus manos."
+      },
+      {
+        "ref": "Romanos 1:20",
+        "text": "Porque las cosas invisibles de él, su eterno poder y deidad, se hacen claramente visibles desde la creación del mundo, siendo entendidas por medio de las cosas hechas, de modo que no tienen excusa."
+      },
+      {
+        "ref": "Romanos 2:14-15",
+        "text": "Porque cuando los gentiles que no tienen ley, hacen por naturaleza lo que es de la ley, éstos, aunque no tengan ley, son ley para sí mismos, mostrando la obra de la ley escrita en sus corazones, dando testimonio su conciencia, y acusándoles o defendiéndoles sus razonamientos,"
+      },
+      {
+        "ref": "Hechos 17:26-27",
+        "text": "Y de una sangre ha hecho todo el linaje de los hombres, para que habiten sobre toda la faz de la tierra; y les ha prefijado el orden de los tiempos, y los límites de su habitación; para que busquen a Dios, si en alguna manera, palpando, puedan hallarle, aunque ciertamente no está lejos de cada uno de nosotros."
+      },
+      {
+        "ref": "1 Corintios 15:3-6",
+        "text": "Porque primeramente os he enseñado lo que asimismo recibí: Que Cristo murió por nuestros pecados, conforme a las Escrituras; y que fue sepultado, y que resucitó al tercer día, conforme a las Escrituras; y que apareció a Cefas, y después a los doce. Después apareció a más de quinientos hermanos a la vez, de los cuales muchos viven aún, y otros ya duermen."
+      },
+      {
+        "ref": "Juan 20:27-29",
+        "text": "Luego dijo a Tomás: Pon aquí tu dedo, y mira mis manos; y acerca tu mano, y métela en mi costado; y no seas incrédulo, sino creyente. Entonces Tomás respondió y le dijo: ¡Señor mío, y Dios mío! Jesús le dijo: Porque me has visto, Tomás, creíste; bienaventurados los que no vieron, y creyeron."
+      },
+      {
+        "ref": "Hebreos 11:6",
+        "text": "Pero sin fe es imposible agradar a Dios; porque es necesario que el que se acerca a Dios crea que le hay, y que es galardonador de los que le buscan."
+      },
+      {
+        "ref": "1 Pedro 3:15",
+        "text": "sino santificad a Dios el Señor en vuestros corazones, y estad siempre preparados para presentar defensa con mansedumbre y reverencia ante todo el que os demande razón de la esperanza que hay en vosotros;"
+      }
+    ],
+    "sections": [
+      {
+        "title": "Lo que la Biblia responde",
+        "steps": [
+          "La creación: el orden y la belleza del universo apuntan a un Creador (Salmos 19:1; Romanos 1:20).",
+          "La conciencia: todos llevamos dentro un sentido del bien y del mal que no inventamos nosotros (Romanos 2:14-15).",
+          "La resurrección: el cristianismo se basa en un hecho histórico que se puede investigar. Jesús resucitó y fue visto por más de quinientas personas (1 Corintios 15:3-6).",
+          "La búsqueda: Dios no está lejos de nadie, y quien lo busca con sinceridad lo encuentra (Hechos 17:27; Hebreos 11:6)."
+        ]
+      },
+      {
+        "title": "Cómo hablar con alguien que no cree",
+        "steps": [
+          "Escucha primero. Pregunta qué lo llevó a dejar de creer; muchas veces hay una herida detrás.",
+          "Responde con mansedumbre y respeto, como pide 1 Pedro 3:15. No se trata de ganar una discusión.",
+          "Comparte lo que Dios ha hecho en tu vida. Un testimonio sincero tiene mucho peso.",
+          "Invítalo a leer por sí mismo el Evangelio de Juan.",
+          "Ora por esa persona y sé paciente: la fe es obra de Dios, no de nuestros argumentos."
+        ]
+      },
+      {
+        "title": "Si eres tú quien duda",
+        "steps": [
+          "Dudar no te aleja de Dios. Tomás dudó y Jesús le mostró sus heridas, en lugar de rechazarlo (Juan 20:27-29).",
+          "Lleva tus preguntas a Dios con honestidad y búscalo de verdad.",
+          "Conversa con un pastor o un creyente maduro que te escuche sin juzgarte."
+        ]
+      }
+    ],
+    "prayer": "Dios, si estás ahí, muéstrate a mí. Quiero conocer la verdad. Abre mis ojos y mi corazón, y ayúdame a encontrarte. Y a los que creemos, danos amor y paciencia para responder con respeto. Amén.",
     "help": null
   }
 ];
