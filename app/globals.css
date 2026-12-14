@@ -521,3 +521,8 @@ strong, b { font-weight: 800; }
 .voz-head strong, .voz-head h2 { font-family: var(--font-title), sans-serif; font-weight: 800; }
 .bubble.user { background: var(--accent); }
 .counsel-title, .game-link strong { font-family: var(--font-title), sans-serif; font-weight: 800; }
+.thought-note {
+  margin: .2rem 0 .4rem; padding: .6rem .9rem; border-radius: 14px; font-size: .9rem; line-height: 1.45;
+  background: #fff8dc; border-left: 4px solid var(--gold); color: #4a3c00; font-weight: 600;
+}
+.thought-title { padding-right: 2.2rem; }

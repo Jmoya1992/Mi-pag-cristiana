@@ -8,13 +8,14 @@ import { OPEN_THOUGHT_EVENT, THOUGHT_POSTED_EVENT, type QuickKind } from "@/lib/
 import { supabase } from "@/lib/supabase";
 import { useSession } from "@/lib/useSession";
 
-const TEXTS: Record<QuickKind, { title: string; placeholder: string; button: string; done: string; max: number; home: string }> = {
+const TEXTS: Record<QuickKind, { title: string; placeholder: string; button: string; done: string; max: number; home: string; note?: string }> = {
   pensamiento: {
     title: "¿Qué estás pensando?",
     placeholder: "Escribe lo que Dios pone en tu corazón en este momento…",
     button: "Publicar en una nube",
-    done: "☁️ ¡Listo! Tu pensamiento ya está en una nube en la página principal.",
+    done: "☁️ ¡Listo! Tu pensamiento ya flota en una nube de la página principal. Allí lo verán durante las próximas 24 horas.",
     max: 500,
+    note: "☁️ Tu pensamiento flotará en el cielo de Refugio de Vida durante 24 horas, para que otros lo lean y se animen contigo. Después se guardará con cariño, pero ya no se verá en la página principal.",
     home: "/",
   },
   testimonio: {
@@ -120,6 +121,7 @@ export default function ThoughtModal() {
               rows={5}
               placeholder={t.placeholder}
             />
+            {t.note && <p className="thought-note">{t.note}</p>}
             <div className="composer-row">
               <label className="check">
                 <input type="checkbox" checked={anon} onChange={(e) => setAnon(e.target.checked)} />

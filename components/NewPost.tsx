@@ -50,6 +50,9 @@ export default function NewPost({ onPosted }: { onPosted: () => void }) {
         maxLength={MAX_HL}
         placeholder="Frase para la nube (opcional): la parte más importante de tu mensaje"
       />
+      {kind === "pensamiento" && (
+        <p className="thought-note">☁️ Tu pensamiento flotará en el cielo de Refugio de Vida durante 24 horas, para que otros lo lean y se animen contigo. Después se guardará con cariño, pero ya no se verá en la página principal.</p>
+      )}
       <div className="composer-row">
         <select value={kind} onChange={(e) => setKind(e.target.value as Kind)}>
           {(Object.keys(KIND_LABEL) as Kind[]).map((k) => (
