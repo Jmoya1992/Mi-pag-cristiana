@@ -11,6 +11,19 @@ import { THOUGHT_POSTED_EVENT } from "@/lib/pensar";
 
 const PAGE = 24;
 const REFRESH_MS = 20000;
+const DAY_MS = 24 * 60 * 60 * 1000;
+
+/** Los pensamientos se ven en la página principal solo 24 horas (no se borran). */
+function feedQuery() {
+  const since = new Date(Date.now() - DAY_MS).toISOString();
+  return supabase
+    .from("feed")
+    .select("*")
+    .or(`kind.neq.pensamiento,created_at.gte.${since}`)
+    .order("created_at", { ascending: false })
+    .limit(PAGE);
+}
+const isVisible = (p: FeedPost) => p.kind !== "pensamiento" || Date.now() - Date.parse(p.created_at) < DAY_MS;
 
 export default function Home() {
   const { session } = useSession();
@@ -22,7 +35,7 @@ export default function Home() {
   const [fresh, setFresh] = useState<Set<number>>(new Set());
 
   const load = useCallback(async (before?: string) => {
-    let q = supabase.from("feed").select("*").order("created_at", { ascending: false }).limit(PAGE);
+    let q = feedQuery();
     if (before) q = q.lt("created_at", before);
     const { data, error } = await q;
     setLoading(false);
@@ -41,12 +54,13 @@ export default function Home() {
 
   // Trae las publicaciones nuevas y las coloca primero, con una animación de llegada
   const refresh = useCallback(async () => {
-    const { data } = await supabase.from("feed").select("*").order("created_at", { ascending: false }).limit(PAGE);
+    const { data } = await feedQuery();
     if (!data) return;
-    setPosts((prev) => {
+    setPosts((all) => {
+      const prev = all.filter(isVisible); // quita los pensamientos que ya cumplieron 24 horas
       const known = new Set(prev.map((p) => p.id));
       const incoming = (data as FeedPost[]).filter((p) => !known.has(p.id));
-      if (!incoming.length) return prev;
+      if (!incoming.length) return prev.length === all.length ? all : prev;
       setFresh(new Set(incoming.map((p) => p.id)));
       return [...incoming, ...prev].sort((a, b) => b.created_at.localeCompare(a.created_at));
     });
