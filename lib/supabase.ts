@@ -9,7 +9,7 @@ const key =
 
 if (!url || !key) {
   throw new Error(
-    "Faltan NEXT_PUBLIC_SUPABASE_URL y la clave pública (NEXT_PUBLIC_SUPABASE_ANON_KEY o NEXT_PUBLIC_SUPABASE_PUBLISHABLE_DEFAULT_KEY). Revisa el archivo .env.local (ver README)."
+    "Faltan NEXT_PUBLIC_SUPABASE_URL y la clave pública (NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY, NEXT_PUBLIC_SUPABASE_PUBLISHABLE_DEFAULT_KEY o NEXT_PUBLIC_SUPABASE_ANON_KEY). Revisa el archivo .env.local (ver README)."
   );
 }
 
