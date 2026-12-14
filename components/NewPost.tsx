@@ -26,7 +26,7 @@ export default function NewPost({ onPosted }: { onPosted: () => void }) {
       content: text,
       highlight: highlight.trim() || null,
       kind,
-      is_anonymous: anon,
+      is_anonymous: kind === "testimonio" && anon,
     });
     setBusy(false);
     if (error) return setError(moderationMessage(error) ?? "No se pudo publicar. Intenta de nuevo.");
@@ -63,10 +63,12 @@ export default function NewPost({ onPosted }: { onPosted: () => void }) {
             <option key={k} value={k}>{KIND_LABEL[k]}</option>
           ))}
         </select>
-        <label className="check">
-          <input type="checkbox" checked={anon} onChange={(e) => setAnon(e.target.checked)} />
-          Publicar como anónimo
-        </label>
+        {kind === "testimonio" && (
+          <label className="check">
+            <input type="checkbox" checked={anon} onChange={(e) => setAnon(e.target.checked)} />
+            Publicar como anónimo
+          </label>
+        )}
         <span className="muted counter">{content.length}/{MAX}</span>
         <button className="btn" disabled={busy || !content.trim()}>
           {busy ? "Publicando…" : "Publicar"}

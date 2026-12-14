@@ -52,6 +52,7 @@ export default function ThoughtModal() {
   useEffect(() => {
     const onOpen = (e: Event) => {
       setKind((e as CustomEvent<QuickKind>).detail ?? "pensamiento");
+      setAnon(false);
       setOpen(true);
     };
     window.addEventListener(OPEN_THOUGHT_EVENT, onOpen);
@@ -77,7 +78,7 @@ export default function ThoughtModal() {
     const t = TEXTS[kind];
     setBusy(true);
     setError("");
-    const { error } = await supabase.from("posts").insert({ content, kind, is_anonymous: anon });
+    const { error } = await supabase.from("posts").insert({ content, kind, is_anonymous: kind === "testimonio" && anon });
     setBusy(false);
     if (error) return setError(moderationMessage(error) ?? "No se pudo publicar. Intenta de nuevo.");
     setText("");
@@ -111,8 +112,8 @@ export default function ThoughtModal() {
         ) : (
           <form onSubmit={submit}>
             <div className="thought-who">
-              <Avatar name={anon ? null : name} url={anon ? null : profile?.avatar_url ?? null} size={40} />
-              <span>{anon ? "Anónimo" : name ?? "Tú"}</span>
+              <Avatar name={anon && kind === "testimonio" ? null : name} url={anon && kind === "testimonio" ? null : profile?.avatar_url ?? null} size={40} />
+              <span>{anon && kind === "testimonio" ? "Anónimo" : name ?? "Tú"}</span>
             </div>
             <textarea
               ref={area}
@@ -125,10 +126,12 @@ export default function ThoughtModal() {
             {t.note && <p className="thought-note">{t.note}</p>}
             <div className="composer-row">
               <EmojiPicker target={area} value={text} onChange={setText} maxLength={t.max} />
-              <label className="check">
-                <input type="checkbox" checked={anon} onChange={(e) => setAnon(e.target.checked)} />
-                Publicar como anónimo
-              </label>
+              {kind === "testimonio" && (
+                <label className="check">
+                  <input type="checkbox" checked={anon} onChange={(e) => setAnon(e.target.checked)} />
+                  Publicar como anónimo
+                </label>
+              )}
               <span className="muted counter">{text.length}/{t.max}</span>
               <button className="btn" disabled={busy || !text.trim()}>
                 {busy ? "Publicando…" : t.button}
