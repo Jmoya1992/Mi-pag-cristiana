@@ -31,7 +31,7 @@ export default function Header() {
         <Link href="/" className="brand side-brand">Refugio de Vida</Link>
         <nav className="side-nav">
           {item("/", "Pensamientos")}
-          {item("/voz-de-dios", "La voz de Dios")}
+          {item("/biblia", "Biblia")}
           <button className="side-item" onClick={() => { setMenu(false); openChat(); }}>{CHAT_NAME}</button>
           <details className="side-group" open={pathname.startsWith("/consejeria")}>
             <summary className={`side-item${pathname.startsWith("/consejeria") ? " active" : ""}`}>Consejería</summary>
