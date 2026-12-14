@@ -42,10 +42,12 @@ type Props = {
   value: string;
   onChange: (v: string) => void;
   maxLength?: number;
+  /** Solo el ícono, sin la palabra "Emojis" (para espacios pequeños como el chat). */
+  compact?: boolean;
 };
 
 /** Botón 😊 que abre un panel de emojis (por categorías, con buscador en español). */
-export default function EmojiPicker({ target, value, onChange, maxLength }: Props) {
+export default function EmojiPicker({ target, value, onChange, maxLength, compact }: Props) {
   const [open, setOpen] = useState(false);
   const [data, setData] = useState<Data | null>(null);
   const [tab, setTab] = useState("fe");
@@ -114,7 +116,7 @@ export default function EmojiPicker({ target, value, onChange, maxLength }: Prop
         aria-label={open ? "Cerrar emojis" : "Poner emojis"}
         title="Emojis"
       >
-        😊<span className="emoji-btn-text">Emojis</span>
+        😊{!compact && <span className="emoji-btn-text">Emojis</span>}
       </button>
       {open && (
         <div ref={panel} className="emoji-panel" role="dialog" aria-label="Elegir emoji">

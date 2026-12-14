@@ -21,6 +21,18 @@ function normalize(t: string) {
   return " " + t.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/\s+/g, " ") + " ";
 }
 
+/** Emojis que también ayudan a entender cómo se siente la persona. */
+const EMOJI_HINTS: Record<string, string> = {
+  "😢": "tristeza", "😭": "tristeza", "😞": "tristeza", "😔": "tristeza", "💔": "tristeza", "🥺": "tristeza", "😿": "tristeza",
+  "😰": "ansiedad", "😟": "ansiedad", "😥": "ansiedad", "😬": "ansiedad", "🤯": "ansiedad",
+  "😨": "miedo", "😱": "miedo", "😧": "miedo",
+  "😡": "enojo", "😠": "enojo", "🤬": "enojo", "😤": "enojo",
+  "😴": "cansancio", "🥱": "cansancio", "😩": "cansancio", "😫": "cansancio",
+  "🤒": "enfermedad", "🤕": "enfermedad", "🤢": "enfermedad", "😷": "enfermedad", "🏥": "enfermedad",
+  "🙏": "gratitud", "🙌": "gratitud", "😊": "gratitud", "😁": "gratitud", "🥰": "gratitud", "😇": "gratitud",
+  "👨‍👩‍👧": "familia", "👪": "familia", "💸": "provision", "💰": "provision",
+};
+
 /** Elige el tema que mejor coincide con lo que la persona escribió. */
 export function findTopic(text: string): { key: string; topic: Topic } {
   const n = normalize(text);
@@ -34,6 +46,14 @@ export function findTopic(text: string): { key: string; topic: Topic } {
       best = key;
       bestScore = score;
     }
+  }
+  if (bestScore === 0) {
+    const counts: Record<string, number> = {};
+    for (const [emoji, key] of Object.entries(EMOJI_HINTS)) {
+      if (text.includes(emoji) && TOPICS[key]) counts[key] = (counts[key] ?? 0) + 1;
+    }
+    const top = Object.entries(counts).sort((a, b) => b[1] - a[1])[0];
+    if (top) best = top[0];
   }
   return { key: best, topic: TOPICS[best] };
 }

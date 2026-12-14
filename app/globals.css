@@ -567,3 +567,8 @@ strong, b { font-weight: 800; }
 .emoji { border: none; background: none; cursor: pointer; font-size: 1.55rem; line-height: 1; padding: .3rem 0; border-radius: 10px; }
 .emoji:hover, .emoji:focus-visible { background: rgba(255, 255, 255, .15); outline: none; }
 .composer-row > .btn { order: 30; }
+.voz-input { flex-wrap: wrap; align-items: center; }
+.voz-input input { min-width: 0; }
+.voz-input .emoji-btn { padding: .3rem .5rem; }
+.voz-input .emoji-panel { order: -1; margin: 0 0 .3rem; }
+.voz-input .emoji-grid { max-height: 170px; }

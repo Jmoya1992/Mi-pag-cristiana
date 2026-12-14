@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
+import EmojiPicker from "./EmojiPicker";
 import { TOPICS, type Verse } from "@/lib/versiculos";
 import { CHAT_NAME, findTopic, OPEN_CHAT_EVENT, QUICK_FEELINGS, shuffle } from "@/lib/vozDeDios";
 
@@ -32,6 +33,7 @@ export default function VozDeDios() {
   const shown = useRef<Record<string, number>>({});
   const order = useRef<Record<string, Verse[]>>({});
   const endRef = useRef<HTMLDivElement>(null);
+  const inputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
     const h = () => setOpen(true);
@@ -122,12 +124,14 @@ export default function VozDeDios() {
 
           <form className="voz-input" onSubmit={send}>
             <input
+              ref={inputRef}
               value={input}
               onChange={(e) => setInput(e.target.value)}
               placeholder="Escribe lo que estás viviendo…"
               maxLength={500}
               aria-label="Escribe lo que estás viviendo"
             />
+            <EmojiPicker target={inputRef} value={input} onChange={setInput} maxLength={500} compact />
             <button className="btn" disabled={!input.trim()}>Enviar</button>
           </form>
           <p className="voz-legal">
