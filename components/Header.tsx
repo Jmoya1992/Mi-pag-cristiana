@@ -15,8 +15,11 @@ export default function Header() {
 
   useEffect(() => setMenu(false), [pathname]);
 
-  const item = (href: string, label: string) => (
-    <Link key={href} href={href} className={`side-item${pathname === href ? " active" : ""}`}>{label}</Link>
+  const item = (href: string, label: string, sub?: string) => (
+    <Link key={href} href={href} className={`side-item${pathname === href ? " active" : ""}`}>
+      {label}
+      {sub && <small className="side-item-sub">{sub}</small>}
+    </Link>
   );
 
   return (
@@ -31,7 +34,7 @@ export default function Header() {
         <Link href="/" className="brand side-brand">Refugio de Vida</Link>
         <nav className="side-nav">
           {item("/", "Pensamientos")}
-          {item("/biblia", "Biblia")}
+          {item("/biblia", "La voz de Dios", "Biblia")}
           <button className="side-item" onClick={() => { setMenu(false); openChat(); }}>{CHAT_NAME}</button>
           <details className="side-group" open={pathname.startsWith("/consejeria")}>
             <summary className={`side-item${pathname.startsWith("/consejeria") ? " active" : ""}`}>Consejería</summary>

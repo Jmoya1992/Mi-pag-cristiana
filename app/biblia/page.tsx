@@ -61,8 +61,8 @@ export default function Biblia() {
   return (
     <div className="bible">
       <section className="intro">
-        <h1>Biblia</h1>
-        <p>Reina-Valera 1909 · dominio público</p>
+        <h1>La voz de Dios</h1>
+        <p className="small">Biblia · Reina-Valera 1909</p>
       </section>
 
       <div className="bible-controls">
